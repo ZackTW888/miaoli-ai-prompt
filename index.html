@@ -256,7 +256,7 @@ details.how[open] summary::after{content:"－"}
   .pg{grid-template-columns:minmax(0,1fr)}
   .pg>b{padding-top:0}
 }
-@media (pointer:coarse){.chip,.btn.small{min-height:40px}}
+@media (max-width:980px),(pointer:coarse){.chip,.btn.small,.pre{min-height:40px}}
 
 footer{background:var(--mist);padding-block:20px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
@@ -265,6 +265,18 @@ footer b{color:var(--purple);font-family:var(--f-disp)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){.toast,.meter .bar i{transition:none}.chip.roll,.prompt.flash{animation:none}}
 .hsub{font-size:clamp(14px,1.6vw,17px);font-weight:500;opacity:.92;margin-top:2px;letter-spacing:.03em}
+/* 色號拖拉工具 */
+.tuner{display:none;margin-top:10px;border:1.5px solid var(--purple);border-radius:12px;overflow:hidden;background:var(--panel)}
+.tuner.on{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.tsw{display:grid;align-content:center;justify-items:start;gap:2px;padding:12px;background:#603e8d;color:#fff;min-height:96px}
+.tsw .thex{font-family:var(--f-mono);font-weight:700;font-size:17px}
+.tsw small{font-size:11.5px;line-height:1.4;opacity:.9}
+.tsl{display:grid;gap:6px;padding:10px 14px;align-content:center}
+.tsl label{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+.tsl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;margin:8px 0;background:var(--line);cursor:pointer;touch-action:pan-y}
+.tsl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #2e2640;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tsl input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #2e2640;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+@media (max-width:440px){.tuner.on{grid-template-columns:minmax(0,1fr)}.tsw{min-height:64px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}}
 </style>
 </head>
 <body>
@@ -525,8 +537,8 @@ const IMG_SLOTS={
    {id:'social',name:'社群小編',d:'懂手機滑動的節奏，第一眼就要抓住目光'},
    {id:'curator',name:'在地文化策展人',d:'熟悉苗栗客家文化，能把在地元素自然放進畫面'},
    {id:'employer',name:'雇主品牌設計師',d:'擅長徵才與企業形象視覺，讓公司看起來可信又有溫度'}],own:'例如：日本旅遊雜誌美術編輯'},
- ind:{label:'產業',hint:'你在哪個行業',items:INDS.map(i=>({id:i.id,name:i.icon+' '+i.name}))},
- topic:{label:'苗栗題材',hint:'這張圖要宣傳什麼',dyn:1,own:'例如：後龍西瓜節'},
+ ind:{label:'產業',hint:'你在哪個行業',items:INDS.map(i=>({id:i.id,name:i.icon+' '+i.name})),own:'例如：醫療診所、農會、補習班',ownLabel:'其他（自己填）'},
+ topic:{label:'苗栗題材',hint:'這張圖要宣傳什麼',dyn:1,own:'例如：後龍西瓜節',ownLabel:'其他（自己填）'},
  use:{label:'圖像用途與尺寸',hint:'放在哪裡',items:[
    {id:'post',name:'IG／FB 貼文',r:'1:1 方形',lay:'主標大字放上方，主視覺占畫面三分之二，四周保留乾淨留白',sh:'sq'},
    {id:'poster',name:'活動海報',r:'2:3 直式',lay:'上方主標、中間主視覺、下方留一塊放活動日期與地點的資訊區',sh:'tall'},
@@ -562,7 +574,7 @@ const IMG_SLOTS={
    {id:'wood',name:'木質大地',c:['#8B5E3C','#D9B99B','#F5EFE6']},
    {id:'sunset',name:'海線夕陽',c:['#F28C28','#FFD166','#2B4C7E']},
    {id:'tea',name:'擂茶抹綠',c:['#6B8E23','#E9E4C9','#4A3B2A']},
-   {id:'mono',name:'黑白金',c:['#1A1A1A','#FFFFFF','#C9A55C']}],own:'例如：公司 Logo 的深綠＋米白'},
+   {id:'mono',name:'黑白金',c:['#1A1A1A','#FFFFFF','#C9A55C']}],own:1,tuner:1},
  elems:{label:'畫面元素',hint:'最多 3 張',multi:3,opt:1,items:[
    {id:'mtn',name:'苗栗山景'},{id:'tung',name:'油桐花'},{id:'flower',name:'客家花布紋'},
    {id:'straw',name:'草莓'},{id:'rail',name:'鐵道與老火車'},{id:'people',name:'人物使用情境'},
@@ -578,7 +590,8 @@ let SI=Object.assign({},IMG_DEF,store.get('img',{}));SI.own=Object.assign({},SI.
 if(!Array.isArray(SI.elems))SI.elems=[];
 
 const indOf=id=>INDS.find(i=>i.id===id)||INDS[0];
-function imgItems(k){return k==='topic'?indOf(SI.ind).topics:IMG_SLOTS[k].items}
+function imgItems(k){return k==='topic'?(SI.ind==='own'?[]:indOf(SI.ind).topics):IMG_SLOTS[k].items}
+function indName(){return SI.ind==='own'?((SI.own.ind||'').trim()||'其他產業'):indOf(SI.ind).name}
 
 /* ================= Notebook 詞庫 ================= */
 const NB_SLOTS={
@@ -609,7 +622,7 @@ const NB_SLOTS={
    {id:'earth',name:'大地綠棕',s:'大地綠棕',L:'森林大地色（綠、棕）',c:['#4f6b45','#8b6a4a','#ede6d6']},
    {id:'moran',name:'莫蘭迪',s:'莫蘭迪',L:'低彩度莫蘭迪色',c:['#9aa5a0','#c8b6a6','#e8e2d9']},
    {id:'orange',name:'活力橘黃',s:'活力橘黃',L:'活力橘黃',c:['#f28c28','#ffd23f','#fff8ec']},
-   {id:'bw',name:'黑白高對比',s:'黑白高對比',L:'黑白高對比，點綴單一強調色',c:['#111111','#ffffff','#e63946']}],own:'例如：公司藍＋白'},
+   {id:'bw',name:'黑白高對比',s:'黑白高對比',L:'黑白高對比，點綴單一強調色',c:['#111111','#ffffff','#e63946']}],own:1,tuner:1},
  foc:{label:'內容重點',hint:'這份簡報怎麼說服人',items:[
    {id:'data',name:'數據佐證',s:'用數據佐證',L:'每個論點都用數據佐證，並標出來源'},
    {id:'story',name:'案例故事',s:'說案例故事',L:'用真實案例說故事，帶出觀點'},
@@ -633,14 +646,24 @@ const NB_GROUPS=[
 const PRESETS=[
  {g:'svc',l:'門市月報給主管',v:{aud:'boss',sty:'dash',col:'navy',foc:'concl',img:''}},
  {g:'svc',l:'顧客滿意度調查',v:{aud:'boss',sty:'flat',col:'orange',foc:'data',img:''}},
+ {g:'svc',l:'新進店員服務訓練',v:{aud:'newbie',sty:'flat',col:'orange',foc:'step',img:''}},
+ {g:'svc',l:'異業合作提案',v:{aud:'partner',sty:'mag',col:'moran',foc:'prob',img:''}},
  {g:'tech',l:'新人製程安全訓練',v:{aud:'newbie',sty:'flat',col:'tech',foc:'step',img:''}},
  {g:'tech',l:'良率改善專案報告',v:{aud:'boss',sty:'consult',col:'tech',foc:'prob',img:''}},
+ {g:'tech',l:'跨部門專案進度',v:{aud:'cross',sty:'dash',col:'tech',foc:'concl',img:''}},
+ {g:'tech',l:'客戶季度業務回顧',v:{aud:'client',sty:'consult',col:'navy',foc:'data',img:''}},
  {g:'mfg',l:'新產品提案給客戶',v:{aud:'client',sty:'biz',col:'navy',foc:'compare',img:''}},
  {g:'mfg',l:'工安宣導給現場',v:{aud:'floor',sty:'flat',col:'orange',foc:'action',img:''}},
+ {g:'mfg',l:'產線改善成果',v:{aud:'boss',sty:'dash',col:'earth',foc:'data',img:''}},
+ {g:'mfg',l:'展覽產品型錄',v:{aud:'client',sty:'mag',col:'earth',foc:'story',img:''}},
  {g:'tour',l:'草莓季行程推廣',v:{aud:'tourist',sty:'mag',col:'berry',foc:'story',img:'photo'}},
  {g:'tour',l:'觀光補助計畫申請',v:{aud:'judge',sty:'consult',col:'mount',foc:'data',img:''}},
+ {g:'tour',l:'旅行社行程提案',v:{aud:'partner',sty:'mag',col:'orange',foc:'compare',img:''}},
+ {g:'tour',l:'在地導覽員培訓',v:{aud:'newbie',sty:'warm',col:'mount',foc:'step',img:''}},
  {g:'local',l:'擂茶體驗介紹',v:{aud:'tourist',sty:'warm',col:'earth',foc:'story',img:'hand'}},
- {g:'local',l:'年度成果給合作夥伴',v:{aud:'partner',sty:'dash',col:'mount',foc:'action',img:''}}
+ {g:'local',l:'年度成果給合作夥伴',v:{aud:'partner',sty:'dash',col:'mount',foc:'action',img:''}},
+ {g:'local',l:'地方創生補助申請',v:{aud:'judge',sty:'consult',col:'earth',foc:'data',img:''}},
+ {g:'local',l:'伴手禮新品介紹',v:{aud:'folks',sty:'warm',col:'berry',foc:'analog',img:''}}
 ];
 const NB_DEF={aud:'boss',sty:'dash',col:'navy',foc:'concl',img:'',own:{}};
 let SN=Object.assign({},NB_DEF,store.get('nb',{}));SN.own=Object.assign({},SN.own||{});
@@ -661,8 +684,8 @@ function slotHTML(b,k){
     return `<button type="button" class="chip" data-b="${b}" data-k="${k}" data-id="${esc(it.id)}" aria-pressed="${isSel(S,k,it.id)}">${sw}<span>${esc(it.name)}${sub}</span></button>`;
   }).join('');
   const none=s.opt&&!s.multi?`<button type="button" class="chip none" data-b="${b}" data-k="${k}" data-id="" aria-pressed="${S[k]===''}">不指定</button>`:'';
-  const own=s.own?`<button type="button" class="chip own" data-b="${b}" data-k="${k}" data-id="own" aria-pressed="${S[k]==='own'}">✎ 自己填</button>`:'';
-  const ownIn=s.own?`<input class="ownin${S[k]==='own'?' on':''}" data-b="${b}" data-own="${k}" maxlength="24" value="${esc(S.own[k]||'')}" placeholder="${esc(s.own)}" aria-label="${s.label}自己填">`:'';
+  const own=s.tuner?`<button type="button" class="chip own" data-b="${b}" data-k="${k}" data-id="own" aria-pressed="${S[k]==='own'}">🎨 自己調色</button>`:s.own?`<button type="button" class="chip own" data-b="${b}" data-k="${k}" data-id="own" aria-pressed="${S[k]==='own'}">✎ ${s.ownLabel||'自己填'}</button>`:'';
+  const ownIn=s.tuner?tunerHTML(b,k):s.own?`<input class="ownin${S[k]==='own'?' on':''}" data-b="${b}" data-own="${k}" maxlength="24" value="${esc(S.own[k]||'')}" placeholder="${esc(s.own)}" aria-label="${s.label}自己填">`:'';
   const note=k==='elems'?`<p class="slot-note">再點一次可取消；選第 4 張會換掉最早選的那張。</p>`:'';
   return `<div class="slot" data-slot="${b}-${k}"><div class="slot-h"><h4>${s.label}<em>${s.hint}</em></h4><button type="button" class="btn small" data-b="${b}" data-spin="${k}">🎲 抽</button></div><div class="chips">${chips}${none}${own}</div>${ownIn}${note}</div>`;
 }
@@ -679,7 +702,33 @@ function refreshSlot(b,k){
   const S=B[b].S();
   el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.id===''?S[k]==='':isSel(S,k,c.dataset.id))));
   const oi=el.querySelector('.ownin');if(oi)oi.classList.toggle('on',S[k]==='own');
+  const tu=el.querySelector('.tuner');if(tu){tu.classList.toggle('on',S[k]==='own');if(S[k]==='own')paintTuner(b,k)}
 }
+/* ---------- 色號拖拉工具 ---------- */
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('').toUpperCase()}
+function hex2hsl(hex){const m=hex.replace('#','');let r=parseInt(m.slice(0,2),16)/255,g=parseInt(m.slice(2,4),16)/255,bb=parseInt(m.slice(4,6),16)/255;const mx=Math.max(r,g,bb),mn=Math.min(r,g,bb);let h=0,s=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-bb)/d+(g<bb?6:0):mx===g?(bb-r)/d+2:(r-g)/d+4;h*=60}return[Math.round(h),Math.round(s*100),Math.round(l*100)]}
+const okHex=h=>/^#[0-9A-F]{6}$/i.test(h||'');
+function tunerHTML(b,k){
+  const S=B[b].S(),hex=okHex(S.own[k])?S.own[k]:'#603E8D',[h,s,l]=hex2hsl(hex);
+  return `<div class="tuner${S[k]==='own'?' on':''}" data-tb="${b}" data-tk="${k}">
+    <div class="tsw"><span class="thex">${hex}</span><small>拖曳滑桿調出主色，會直接放進指令</small></div>
+    <div class="tsl">
+      <label>色相<input type="range" data-t="h" min="0" max="360" step="1" value="${h}" aria-label="色相"></label>
+      <label>飽和<input type="range" data-t="s" min="0" max="100" step="1" value="${s}" aria-label="飽和度"></label>
+      <label>明度<input type="range" data-t="l" min="8" max="92" step="1" value="${Math.max(8,Math.min(92,l))}" aria-label="明度"></label>
+    </div></div>`;
+}
+function paintTuner(b,k){
+  const tu=document.querySelector(`.tuner[data-tb="${b}"][data-tk="${k}"]`);if(!tu)return null;
+  const v=t=>+tu.querySelector(`[data-t="${t}"]`).value,h=v('h'),s=v('s'),l=v('l'),hex=hsl2hex(h,s,l);
+  const sw=tu.querySelector('.tsw');sw.style.background=hex;sw.style.color=l>60?'#2e2640':'#fff';tu.querySelector('.thex').textContent=hex;
+  tu.querySelector('[data-t="h"]').style.background=`linear-gradient(90deg,${[0,60,120,180,240,300,360].map(x=>hsl2hex(x,s,l)).join(',')})`;
+  tu.querySelector('[data-t="s"]').style.background=`linear-gradient(90deg,${hsl2hex(h,0,l)},${hsl2hex(h,100,l)})`;
+  tu.querySelector('[data-t="l"]').style.background=`linear-gradient(90deg,${hsl2hex(h,s,8)},${hsl2hex(h,s,50)},${hsl2hex(h,s,92)})`;
+  return hex;
+}
+function tintOf(hex,amt){const [h,s,l]=hex2hsl(hex);return hsl2hex(h,Math.round(s*.6),Math.min(95,l+(100-l)*amt))}
+function shadeOf(hex){const [h,s,l]=hex2hsl(hex);return hsl2hex(h,s,Math.max(12,l*.45))}
 function topicDefaults(){
   if(SI.edited)return;
   const t=indOf(SI.ind).topics.find(x=>x.id===SI.topic);
@@ -693,7 +742,7 @@ function setVal(b,k,id,quiet){
     S[k]=a;
   }else S[k]=id;
   if(b==='img'&&k==='ind'){
-    const ts=indOf(SI.ind).topics;if(SI.topic!=='own'||quiet)SI.topic=ts[0].id;
+    const ts=imgItems('topic');if(!ts.length){SI.topic='own';if(!SI.edited){SI.title=(SI.own.topic||'').trim();SI.subt='';const a=$('#tTitle'),c=$('#tSub');if(a){a.value=SI.title;c.value=''}}}else if(SI.topic!=='own'||quiet)SI.topic=ts[0].id;
     const box=document.querySelector('[data-slot="img-topic"]');
     if(box)box.outerHTML=slotHTML('img','topic');
     topicDefaults();
@@ -706,6 +755,7 @@ function setVal(b,k,id,quiet){
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function spinVal(b,k){
   const cfg=B[b],S=cfg.S(),s=cfg.slots[k],its=cfg.items(k).map(i=>i.id);
+  if(!its.length)return;
   if(s.multi){const n=1+Math.floor(Math.random()*s.multi);const pool=its.slice().sort(()=>Math.random()-.5);S[k]=pool.slice(0,n);if(b==='img')refreshSlot(b,k);return}
   let pool=its.filter(x=>x!==S[k]);if(!pool.length)pool=its;
   setVal(b,k,rnd(pool),true);
@@ -728,7 +778,7 @@ document.addEventListener('click',e=>{
   if(c){const b=c.dataset.b,k=c.dataset.k,id=c.dataset.id;
     if(b==='img'&&k==='topic')SI.edited=false;
     setVal(b,k,id);
-    if(id==='own'){const oi=document.querySelector(`[data-own="${k}"][data-b="${b}"]`);if(oi)oi.focus()}
+    if(id==='own'){const S=B[b].S();if(B[b].slots[k].tuner&&!okHex(S.own[k])){S.own[k]=paintTuner(b,k);B[b].save();B[b].after()}const oi=document.querySelector(`[data-own="${k}"][data-b="${b}"]`);if(oi)oi.focus()}
     return}
   const sp=e.target.closest('[data-spin]');if(sp){spin(sp.dataset.b,[sp.dataset.spin]);return}
   const sa=e.target.closest('[data-spinall]');if(sa){const b=sa.dataset.spinall;spin(b,Object.keys(B[b].slots).filter(k=>!(b==='img'&&k==='ind')));toast('🎲 整組重抽！');return}
@@ -743,18 +793,22 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const t=e.target;
-  if(t.dataset.own){const b=t.dataset.b,S=B[b].S();S.own[t.dataset.own]=t.value;if(S[t.dataset.own]!=='own'){S[t.dataset.own]='own';refreshSlot(b,t.dataset.own)}B[b].save();B[b].after();if(b==='nb')markPresets();return}
+  if(t.dataset.t){const tu=t.closest('.tuner'),b=tu.dataset.tb,k=tu.dataset.tk,S=B[b].S();S.own[k]=paintTuner(b,k);if(S[k]!=='own'){S[k]='own';refreshSlot(b,k)}if(b==='nb')markPresets();B[b].save();B[b].after();return}
+  if(t.dataset.own){const b=t.dataset.b,S=B[b].S();S.own[t.dataset.own]=t.value;if(S[t.dataset.own]!=='own')setVal(b,t.dataset.own,'own',true);
+    if(b==='img'&&t.dataset.own==='topic'&&!SI.edited){SI.title=t.value.trim();SI.subt='';const a=$('#tTitle'),c=$('#tSub');if(a){a.value=SI.title;c.value=''}}B[b].save();B[b].after();if(b==='nb')markPresets();return}
   if(t.id==='tTitle'||t.id==='tSub'){SI.title=$('#tTitle').value;SI.subt=$('#tSub').value;SI.edited=true;B.img.save();renderImg()}
 });
 
 /* ================= 製圖輸出 ================= */
 function pickI(k){
   const S=SI;
-  if(S[k]==='own'){const t=(S.own[k]||'').trim();return t?{name:t,own:1}:null}
+  if(S[k]==='own'){
+    if(k==='color'){const h=okHex(S.own.color)?S.own.color:'#603E8D';return {name:h+' 主色',own:1,c:[h,tintOf(h,.82),shadeOf(h)]}}
+    const t=(S.own[k]||'').trim();return t?{name:t,own:1}:null}
   return imgItems(k).find(i=>i.id===S[k])||null;
 }
 function imgLines(){
-  const r=pickI('role'),ind=indOf(SI.ind),tp=pickI('topic'),u=pickI('use'),a=pickI('aud'),st=pickI('style'),co=pickI('color');
+  const r=pickI('role'),ind={name:indName()},tp=pickI('topic'),u=pickI('use'),a=pickI('aud'),st=pickI('style'),co=pickI('color');
   const el=SI.elems.map(id=>IMG_SLOTS.elems.items.find(i=>i.id===id)).filter(Boolean).map(i=>i.name);
   const L=[];
   L.push(['a',`你是一位«${r?r.name:'設計師'}»${r&&r.d?`，${r.d}`:''}。`]);
@@ -762,7 +816,7 @@ function imgLines(){
   L.push(['t',`我要為«${topic}»（«${ind.name}»）製作一張«${u?u.name:'宣傳圖'}»，給«${a?a.name:'一般大眾'}»看${a&&a.d?`（${a.d}）`:''}。`]);
   const m=[];
   if(st)m.push(`風格：«${st.L||st.name}»。`);
-  if(co)m.push(`配色：以«${co.name}»為主${co.c?`（${co.c.join('、')}）`:''}。`);
+  if(co)m.push(co.own?`配色：主色«${co.c[0]}»，搭配同色系淺色（${co.c[1]}）與深色（${co.c[2]}）。`:`配色：以«${co.name}»為主${co.c?`（${co.c.join('、')}）`:''}。`);
   if(el.length)m.push(`畫面元素：放入«${el.join('»、«')}»，元素不要太多，主角清楚。`);
   if(u&&u.r)m.push(`尺寸與版面：«${u.r}»，${u.lay}。`);
   const tt=SI.title.trim(),sb=SI.subt.trim();
@@ -823,7 +877,7 @@ function renderMock(){
 }
 
 /* ================= Notebook 輸出 ================= */
-function pickN(k){if(SN[k]==='own'){const t=(SN.own[k]||'').trim();return t?{s:t,L:t,own:1}:null}return NB_SLOTS[k].items.find(i=>i.id===SN[k])||null}
+function pickN(k){if(SN[k]==='own'&&k==='col'){const h=okHex(SN.own.col)?SN.own.col:'#603E8D';return {s:h+'主色',L:`主色 ${h}，搭配同色系淺色與白色`,own:1}}if(SN[k]==='own'){const t=(SN.own[k]||'').trim();return t?{s:t,L:t,own:1}:null}return NB_SLOTS[k].items.find(i=>i.id===SN[k])||null}
 function nbShortSeg(){
   const a=pickN('aud'),s=pickN('sty'),c=pickN('col'),f=pickN('foc'),im=pickN('img');
   const seg=[];
