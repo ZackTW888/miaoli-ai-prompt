@@ -277,6 +277,13 @@ footer b{color:var(--purple);font-family:var(--f-disp)}
 .tsl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #2e2640;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .tsl input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #2e2640;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 @media (max-width:440px){.tuner.on{grid-template-columns:minmax(0,1fr)}.tsw{min-height:64px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}}
+
+.chips.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.big .chip{border-radius:12px;padding:10px 12px;font-size:15.5px;font-weight:700}
+.chips.big .chip small{font-weight:400}
+@media (max-width:440px){.chips.big{grid-template-columns:minmax(0,1fr)}}
+.slot-h .btn{flex:none;white-space:nowrap}
+.mock .mv[style*="999px"]{outline:1px solid rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -495,77 +502,109 @@ function copyText(txt,msg){
 const hv=t=>esc(t).replace(/«(.*?)»/g,'<span class="v">$1</span>');
 const plain=t=>t.replace(/[«»]/g,'');
 
-/* ================= 產業與苗栗題材 ================= */
+/* ================= 產業 ================= */
 const INDS=[
- {id:'svc',icon:'🛎️',name:'服務業',img:'竹南親子餐廳秋季新菜單 IG 貼文',nb:'門市月營運報告給主管',topics:[
-   {id:'kids',name:'竹南親子餐廳新菜單',t:'親子餐廳｜秋季新菜單',s:'週末全家一起來'},
-   {id:'salon',name:'頭份髮廊週年慶',t:'頭份質感髮廊｜週年慶',s:'剪燙染優惠活動開跑'},
-   {id:'gym',name:'苗栗市健身工作室招生',t:'下班後的 30 分鐘',s:'體驗課開放預約'},
-   {id:'care',name:'社區長照據點活動',t:'長輩樂活日｜一起動一動',s:'歡迎鄰里長輩參加'}]},
- {id:'tech',icon:'🔬',name:'科技半導體',img:'竹南科學園區徵才圖卡',nb:'良率改善專案報告給主管',topics:[
-   {id:'hire',name:'竹南科學園區徵才',t:'竹南園區｜工程師招募中',s:'和我們一起打造關鍵晶片'},
-   {id:'onboard',name:'新進人員訓練手冊封面',t:'新人訓練｜第一週上手指南',s:'製程・安全・系統一次搞懂'},
-   {id:'clean',name:'無塵室安全宣導',t:'無塵室安全｜5 個必守規則',s:'保護自己，也保護產品'},
-   {id:'forum',name:'年度技術分享會',t:'年度技術分享會',s:'跨部門經驗交流'}]},
- {id:'mfg',icon:'🏭',name:'製造業',img:'三義木作家具新品主視覺',nb:'新產品提案給企業客戶',topics:[
-   {id:'wood',name:'三義木作家具新品',t:'三義木作｜新品上市',s:'職人手感，日常好用'},
-   {id:'pottery',name:'苗栗窯燒陶瓷器皿',t:'苗栗窯燒｜日常好器',s:'在地陶土，一窯一器'},
-   {id:'safety',name:'頭份工業區工安宣導',t:'零事故，從我做起',s:'上工前 3 分鐘安全檢查'},
-   {id:'expo',name:'外銷展覽型錄封面',t:'Made in Miaoli',s:'2027 產品型錄'}]},
- {id:'tour',icon:'🍓',name:'旅遊業',img:'大湖草莓季活動海報',nb:'草莓季行程推廣給遊客',topics:[
-   {id:'berry',name:'大湖草莓季',t:'大湖草莓季｜甜蜜開園',s:'親子採果一日遊'},
-   {id:'nanzhuang',name:'南庄老街一日遊',t:'南庄慢遊｜老街一日行程',s:'桂花巷・客家小吃・山城風景'},
-   {id:'rail',name:'三義舊山線（勝興車站・龍騰斷橋）',t:'舊山線慢旅｜勝興・龍騰',s:'走進鐵道記憶'},
-   {id:'dragon',name:'苗栗火旁龍元宵活動',t:'苗栗火旁龍｜元宵最熱鬧',s:'一年一次的客家年俗'},
-   {id:'tongxiao',name:'通霄海線小旅行',t:'通霄海線｜夕陽小旅行',s:'看海、吹風、慢慢走'}]},
- {id:'local',icon:'🍵',name:'地方商家',img:'客家擂茶體驗 LINE 圖文訊息',nb:'擂茶體驗介紹給遊客',topics:[
-   {id:'leicha',name:'客家擂茶體驗',t:'親手擂一碗茶',s:'客家擂茶 DIY 體驗'},
-   {id:'banTiao',name:'客家粄條老店',t:'一碗粄條，在地好味道',s:'早上 7 點開賣'},
-   {id:'jujube',name:'公館紅棗伴手禮',t:'公館紅棗｜秋收限定',s:'送禮自用都安心'},
-   {id:'rush',name:'苑裡藺草編織',t:'苑裡藺草｜手編好物',s:'帽子・提袋・杯墊'},
-   {id:'fruit',name:'卓蘭鮮果禮盒',t:'卓蘭鮮果禮盒',s:'產地直送'}]}
+ {id:'svc',icon:'🛎️',name:'服務業',img:'網站上架：竹南親子餐廳秋季套餐',nb:'門市月營運報告給主管'},
+ {id:'tech',icon:'🔬',name:'科技半導體',img:'模特代言：年輕工程師的徵才代言圖',nb:'良率改善專案報告給主管'},
+ {id:'mfg',icon:'🏭',name:'製造業',img:'網站上架：三義木作實木餐桌',nb:'新產品提案給企業客戶'},
+ {id:'tour',icon:'🍓',name:'旅遊業',img:'模特代言：旅遊 YouTuber 在大湖草莓園',nb:'草莓季行程推廣給遊客'},
+ {id:'local',icon:'🍵',name:'地方商家',img:'社群乾貨：客家擂茶 DIY 步驟圖卡',nb:'擂茶體驗介紹給遊客'}
 ];
+const indOf=id=>INDS.find(i=>i.id===id)||INDS[0];
 
-/* ================= 製圖詞庫 ================= */
+/* ================= 練習2｜行銷製圖應用：三種圖 × 三個關鍵變數 ================= */
+const PLAT=['IG 輪播貼文','FB 粉專貼文','LINE 官方圖文訊息','IG／FB 限時動態'];
+const PLAT_R={'IG 輪播貼文':'4:5 直式','FB 粉專貼文':'1:1 方形','LINE 官方圖文訊息':'1:1 方形','IG／FB 限時動態':'9:16 直式'};
+const CSTY=['手繪插畫、溫暖米色調','極簡留白、大字標題','俐落色塊、扁平圖示','可愛貼圖風、圓角卡片'];
+const TYPES=[
+ {id:'web',name:'網站上架',d:'官網、電商、Google 商家主圖',role:'ecom',size:'web',
+  f:[{l:'物件名稱',h:'要上架的商品、服務或活動'},{l:'主要特點',h:'3～4 個賣點'},{l:'議題連結',h:'和什麼話題扣在一起'}]},
+ {id:'model',name:'模特代言',d:'人物開箱、代言推廣照',role:'photo',size:'sq',
+  f:[{l:'角色定位',h:'誰來代言'},{l:'動作情境',h:'在哪裡、做什麼'},{l:'傳遞氛圍',h:'讓人感受到什麼'}]},
+ {id:'card',name:'社群乾貨',d:'知識圖卡、步驟圖、Q&A',role:'info',
+  f:[{l:'設計風格',h:'圖卡長什麼樣'},{l:'目標平台',h:'發在哪裡（決定尺寸）'},{l:'參考主題',h:'這張圖卡在講什麼'}]}
+];
+const typeOf=id=>TYPES.find(t=>t.id===id)||TYPES[0];
+const FO={
+ web:{
+  svc:[['竹南親子餐廳・秋季套餐','頭份質感髮廊・染燙護髮','苗栗市健身工作室・體驗課','社區長照據點・樂齡課程'],
+       ['寬敞遊戲區、兒童餐具、停車方便、週末不限時','日系設計師、溫和護髮、預約免等、免費停車','小班教學、專業教練、下班時段、首堂免費','專業照服員、交通接送、健康促進、在地服務'],
+       ['週末親子好去處','下班後的自我照顧','健康生活新習慣','高齡社會的在地照顧']],
+  tech:[['竹南園區・製程工程師職缺','車用晶片模組・新品發表','無塵室耗材・企業採購方案','年度技術論壇・報名開跑'],
+       ['完整新人培訓、績效獎金、交通車接送、員工宿舍','低功耗、耐高溫、車規認證、穩定供貨','高潔淨度、批量優惠、快速交期、原廠保固','業界講者、實作工作坊、交流午宴、免費參加'],
+       ['AI 帶動的晶片需求','返鄉就業、留在苗栗','供應鏈在地化','產業人才培育']],
+  mfg:[['三義木作・實木餐桌','苗栗窯燒・手作陶杯組','工業級螺絲・外銷規格','苑裡藺草・手編收納籃'],
+       ['實木材質、榫接工法、可客製尺寸、終身保養','在地陶土、手拉坯、可微波、一窯一色','防鏽處理、品質認證、大量供貨、規格齊全','天然藺草、手工編織、透氣防潮、輕巧好收'],
+       ['MIT 職人工藝','永續天然材質','在地產業轉型','送禮也送故事']],
+  tour:[['大湖草莓季・採果一日遊','南庄老街・客家小旅行','三義舊山線・鐵道慢遊','通霄海線・夕陽單車行'],
+       ['溫室採果、草莓甜點、親子 DIY、免費停車','桂花巷、客家小吃、山城步道、在地導覽','勝興車站、龍騰斷橋、木雕老街、鐵道故事','海岸自行車道、牧場體驗、夕陽景點、海鮮小吃'],
+       ['週末親子小旅行','慢遊淺山、避開人潮','鐵道文化保存','友善環境的低碳旅遊']],
+  local:[['客家擂茶・DIY 體驗','老店粄條・招牌湯粄條','公館紅棗・秋收禮盒','卓蘭鮮果・產地直送箱'],
+       ['親手擂茶、客家點心、團體預約、適合親子','手工米粄、大骨熬湯、清晨開賣、內用外帶','當季紅棗、無添加、精美禮盒、宅配到府','當季水果、果農直送、低溫配送、送禮自用'],
+       ['客家文化體驗','在地老味道','節慶送禮','支持在地小農']]},
+ model:{
+  svc:[['親切的店長','年輕媽媽與小孩','健身教練','樂齡長輩'],
+       ['在店門口微笑揮手歡迎客人','在餐桌前和孩子一起開心用餐','在教室中示範動作並比讚','坐在窗邊拿著手機自拍分享'],
+       ['溫暖貼心、像回家一樣','專業安心、值得信賴','活力滿滿、輕鬆上手','在地人情味、老顧客推薦']],
+  tech:[['年輕工程師','資深製程主管','新進女工程師','人資招募專員'],
+       ['穿著無塵衣在產線前比讚','在會議室對著螢幕講解數據','拿著晶圓開心介紹工作內容','在園區門口拿著招募看板微笑'],
+       ['專業可靠、團隊合作','成長快速、前景看好','科技感、勇於創新','友善職場、工作生活平衡']],
+  mfg:[['木工職人','年輕設計師','工廠廠長','居家生活部落客'],
+       ['在工作台前專注刨木','在展示間撫摸產品介紹細節','在產線旁戴安全帽講解流程','在自家餐桌擺盤拍照分享'],
+       ['職人精神、細節講究','質感生活、自然溫潤','品質穩定、值得信賴','傳承與創新']],
+  tour:[['台灣甜美旅遊 YouTuber','親子家庭','背包客情侶','在地導覽員'],
+       ['在草莓園舉起剛採的草莓','在老街手拿客家小吃自拍','在勝興車站月台張開雙手','騎著單車迎著海風回頭微笑'],
+       ['甜蜜放鬆、好拍好玩','人情味、慢活','懷舊浪漫','自由清爽、療癒']],
+  local:[['客家阿婆','返鄉青年二代','美食部落客','外地觀光客'],
+       ['在茶缽前教客人擂茶','在店門口端著一碗熱騰騰粄條','在果園拿著禮盒開心推薦','在店內大口品嚐點頭稱讚'],
+       ['傳統手作、溫暖','新舊傳承、用心','好吃到想再來','新鮮直送、安心']]},
+ card:{
+  svc:[CSTY,PLAT,['預約流程三步驟','會員集點怎麼用','服務價目一次看懂','常見問題 Q&A']],
+  tech:[CSTY,PLAT,['無塵室著裝 5 步驟','新人第一週要知道的事','晶片製程流程圖解','員工福利一次看懂']],
+  mfg:[CSTY,PLAT,['上工前安全檢查清單','木作家具保養 4 招','產品規格比較表','客製訂單流程 Q&A']],
+  tour:[CSTY,PLAT,['苗栗一日遊行程表','草莓季採果須知','大眾運輸怎麼去','在地美食地圖']],
+  local:[CSTY,PLAT,['擂茶 DIY 步驟','禮盒價目與宅配方式','營業時間與交通','保存方法 Q&A']]}
+};
+const OWN_EG={web:['例如：後龍西瓜禮盒','例如：產地直送、當天現採','例如：夏日消暑'],model:['例如：在地農夫','例如：在田裡抱著西瓜大笑','例如：豐收喜悅'],card:['例如：復古報紙風','例如：Threads','例如：西瓜挑選 3 招']};
+function fieldItems(i){
+  if(SI.ind==='own'){if(SI.type==='card'&&i<2)return (i===0?CSTY:PLAT).map((n,j)=>({id:'o'+j,name:n}));return []}
+  return FO[SI.type][SI.ind][i].map((n,j)=>({id:'o'+j,name:n}));
+}
+const SIZES=[
+ {id:'web',name:'官網／電商主圖',r:'5:4 橫式'},
+ {id:'gmb',name:'Google 商家相片',r:'4:3 橫式'},
+ {id:'ig45',name:'IG 貼文（直式）',r:'4:5 直式'},
+ {id:'sq',name:'IG／FB 方形貼文',r:'1:1 方形'},
+ {id:'story',name:'限時動態',r:'9:16 直式'},
+ {id:'fb',name:'FB 連結分享圖',r:'1.91:1 橫式'},
+ {id:'a4',name:'A4 海報／DM',r:'A4 直式（印刷）'},
+ {id:'yt',name:'YouTube 縮圖',r:'16:9 橫式'}
+];
 const IMG_SLOTS={
  role:{label:'角色',hint:'請 AI 扮演哪種設計高手',items:[
+   {id:'ecom',name:'電商主圖設計師',d:'擅長商品主圖，讓人在一排商品中第一眼點進來'},
+   {id:'photo',name:'商業攝影師',d:'擅長人物與產品情境攝影，善用自然光'},
+   {id:'info',name:'資訊圖表設計師',d:'擅長把流程、數據轉成清楚的圖示與圖卡'},
    {id:'poster',name:'活動海報設計師',d:'10 年活動海報經驗，擅長把資訊排得一眼看懂'},
    {id:'brand',name:'品牌視覺總監',d:'擅長建立一致的品牌色彩與風格，讓人一眼認出'},
-   {id:'photo',name:'商業攝影師',d:'擅長產品與人物情境攝影，善用自然光'},
-   {id:'illus',name:'繪本插畫家',d:'擅長溫暖手繪、有故事感的畫面'},
-   {id:'info',name:'資訊圖表設計師',d:'擅長把流程、數據轉成清楚的圖示與圖表'},
    {id:'social',name:'社群小編',d:'懂手機滑動的節奏，第一眼就要抓住目光'},
    {id:'curator',name:'在地文化策展人',d:'熟悉苗栗客家文化，能把在地元素自然放進畫面'},
    {id:'employer',name:'雇主品牌設計師',d:'擅長徵才與企業形象視覺，讓公司看起來可信又有溫度'}],own:'例如：日本旅遊雜誌美術編輯'},
- ind:{label:'產業',hint:'你在哪個行業',items:INDS.map(i=>({id:i.id,name:i.icon+' '+i.name})),own:'例如：醫療診所、農會、補習班',ownLabel:'其他（自己填）'},
- topic:{label:'苗栗題材',hint:'這張圖要宣傳什麼',dyn:1,own:'例如：後龍西瓜節',ownLabel:'其他（自己填）'},
- use:{label:'圖像用途與尺寸',hint:'放在哪裡',items:[
-   {id:'post',name:'IG／FB 貼文',r:'1:1 方形',lay:'主標大字放上方，主視覺占畫面三分之二，四周保留乾淨留白',sh:'sq'},
-   {id:'poster',name:'活動海報',r:'2:3 直式',lay:'上方主標、中間主視覺、下方留一塊放活動日期與地點的資訊區',sh:'tall'},
-   {id:'story',name:'限時動態',r:'9:16 直式',lay:'主標放在畫面上方三分之一，下方留「點連結報名」的行動區，避開上下 10% 的介面遮擋區',sh:'story'},
-   {id:'line',name:'LINE 官方圖文訊息',r:'1:1 方形',lay:'畫面簡單、主標字放大，手機聊天室縮圖也看得清楚',sh:'sq'},
-   {id:'slide',name:'簡報插圖',r:'16:9 橫式',lay:'主視覺放右側，左側留大片乾淨留白給簡報文字',sh:'wide'},
-   {id:'info',name:'資訊圖表',r:'3:4 直式',lay:'由上而下分 3 到 5 個區塊，每區一個圖示加一句短文字',sh:'tall'},
-   {id:'banner',name:'官網／商品主視覺',r:'3:2 橫式',lay:'主視覺置中偏右，左側放主標與副標',sh:'wide'},
-   {id:'job',name:'徵才／公告圖卡',r:'4:5 直式',lay:'上方大標題、中間人物或場景、下方 3 個重點條列',sh:'tall'}]},
- aud:{label:'看圖的人',hint:'做給誰看',items:[
-   {id:'local',name:'在地居民',d:'住在附近，重視實惠與人情味'},
-   {id:'family',name:'親子家庭',d:'週末找能帶小孩一起去的地方'},
-   {id:'tourist',name:'外地遊客',d:'第一次來苗栗，想拍照打卡'},
-   {id:'techw',name:'園區上班族',d:'時間零碎，習慣快速掃過資訊'},
-   {id:'newbie',name:'求職新鮮人',d:'在意成長、福利與工作環境'},
-   {id:'client',name:'企業客戶／採購',d:'重視品質、規格與可信度'},
-   {id:'senior',name:'銀髮長輩',d:'字要大、畫面要親切'},
-   {id:'staff',name:'公司同仁',d:'需要清楚好記的規則與重點'}],own:'例如：外籍移工朋友'},
- style:{label:'畫面風格',hint:'整體看起來像什麼',items:[
+ type:{label:'製圖類型',hint:'練習2｜行銷製圖應用',big:1,items:TYPES.map(t=>({id:t.id,name:t.name,d:t.d}))},
+ ind:{label:'產業',hint:'換產業，下面三個變數的選項會跟著換',items:INDS.map(i=>({id:i.id,name:i.icon+' '+i.name})),own:'例如：醫療診所、農會、補習班',ownLabel:'其他（自己填）'},
+ f0:{label:()=>typeOf(SI.type).f[0].l,hint:()=>typeOf(SI.type).f[0].h,fld:0,auto:1,own:()=>OWN_EG[SI.type][0],ownLabel:'其他（自己填）'},
+ f1:{label:()=>typeOf(SI.type).f[1].l,hint:()=>typeOf(SI.type).f[1].h,fld:1,auto:1,own:()=>OWN_EG[SI.type][1],ownLabel:'其他（自己填）'},
+ f2:{label:()=>typeOf(SI.type).f[2].l,hint:()=>typeOf(SI.type).f[2].h,fld:2,auto:1,own:()=>OWN_EG[SI.type][2],ownLabel:'其他（自己填）'},
+ size:{label:'輸出尺寸',hint:'放在哪裡',show:()=>SI.type!=='card',items:SIZES},
+ style:{label:'畫面風格',hint:'整體看起來像什麼',show:()=>SI.type!=='card',items:[
    {id:'photo',name:'寫實攝影',L:'寫實商業攝影，自然光、景深柔和，人物為台灣人、表情自然'},
+   {id:'biz',name:'高級商務',L:'高級商務風，質感燈光、俐落排版'},
+   {id:'warm',name:'溫馨居家',L:'溫馨居家風，暖色燈光、生活感'},
+   {id:'fresh',name:'清新自然',L:'清新自然風，明亮通透、綠意'},
+   {id:'cute',name:'活潑可愛',L:'活潑可愛風，飽和色彩、圓潤圖形'},
    {id:'jp',name:'日系插畫',L:'日系清新插畫，線條柔和、色彩明亮'},
-   {id:'flat',name:'扁平向量',L:'扁平化向量插畫，簡潔圖形與圖示'},
-   {id:'water',name:'水彩手繪',L:'水彩手繪質感，溫暖、有手作感'},
-   {id:'clay',name:'3D 黏土公仔',L:'3D 黏土公仔風，造型圓潤可愛'},
    {id:'hakka',name:'客家花布風',L:'以客家花布（大紅、桃紅、綠葉牡丹花紋）做裝飾的熱鬧喜氣風格'},
-   {id:'retro',name:'復古懷舊',L:'台灣復古懷舊海報風，帶紙張顆粒質感'},
-   {id:'biz',name:'極簡商務',L:'極簡商務風，大量留白、俐落線條'}],own:'例如：剪紙風'},
+   {id:'retro',name:'復古懷舊',L:'台灣復古懷舊海報風，帶紙張顆粒質感'}],own:'例如：剪紙風'},
  color:{label:'配色',hint:'主色調',items:[
    {id:'berry',name:'草莓紅白',c:['#D7263D','#FFFFFF','#3E8E41']},
    {id:'mount',name:'山城綠意',c:['#2F6B4F','#A7C957','#F2F0E6']},
@@ -574,24 +613,34 @@ const IMG_SLOTS={
    {id:'wood',name:'木質大地',c:['#8B5E3C','#D9B99B','#F5EFE6']},
    {id:'sunset',name:'海線夕陽',c:['#F28C28','#FFD166','#2B4C7E']},
    {id:'tea',name:'擂茶抹綠',c:['#6B8E23','#E9E4C9','#4A3B2A']},
-   {id:'mono',name:'黑白金',c:['#1A1A1A','#FFFFFF','#C9A55C']}],own:1,tuner:1},
- elems:{label:'畫面元素',hint:'最多 3 張',multi:3,opt:1,items:[
-   {id:'mtn',name:'苗栗山景'},{id:'tung',name:'油桐花'},{id:'flower',name:'客家花布紋'},
-   {id:'straw',name:'草莓'},{id:'rail',name:'鐵道與老火車'},{id:'people',name:'人物使用情境'},
-   {id:'product',name:'產品特寫'},{id:'icon',name:'簡單圖示'},{id:'sea',name:'海線夕陽'},{id:'lantern',name:'燈籠與年節裝飾'}]}
+   {id:'mono',name:'黑白金',c:['#1A1A1A','#FFFFFF','#C9A55C']}],own:1,tuner:1}
 };
 const IMG_GROUPS=[
  {g:'a',tag:'A',name:'角色',sub:'請 AI 扮演誰',keys:['role']},
- {g:'t',tag:'T',name:'目標',sub:'做什麼、給誰看、放哪裡',keys:['ind','topic','use','aud']},
- {g:'m',tag:'M',name:'方法',sub:'風格、配色、元素、圖上文字',keys:['style','color','elems'],extra:'txt'}
+ {g:'t',tag:'T',name:'目標',sub:'做哪種圖、哪個產業、三個關鍵變數',keys:['type','ind','f0','f1','f2']},
+ {g:'m',tag:'M',name:'方法',sub:'尺寸、風格、配色、圖上文字',keys:['size','style','color'],extra:'txt'}
 ];
-const IMG_DEF={role:'poster',ind:'tour',topic:'berry',use:'poster',aud:'family',style:'jp',color:'berry',elems:['straw','mtn'],title:'大湖草莓季｜甜蜜開園',subt:'親子採果一日遊',own:{},edited:false};
-let SI=Object.assign({},IMG_DEF,store.get('img',{}));SI.own=Object.assign({},SI.own||{});
-if(!Array.isArray(SI.elems))SI.elems=[];
-
-const indOf=id=>INDS.find(i=>i.id===id)||INDS[0];
-function imgItems(k){return k==='topic'?(SI.ind==='own'?[]:indOf(SI.ind).topics):IMG_SLOTS[k].items}
+const IMG_DEF={role:'ecom',type:'web',ind:'tour',f0:'o0',f1:'o0',f2:'o0',size:'web',style:'fresh',color:'berry',title:'大湖草莓季・採果一日遊',subt:'週末親子小旅行',own:{},edited:false,v:2};
+let SI=store.get('img2',null);
+SI=Object.assign({},IMG_DEF,SI||{});SI.own=Object.assign({},SI.own||{});
+function imgItems(k){const s=IMG_SLOTS[k];return s.fld!==undefined?fieldItems(s.fld):s.items}
 function indName(){return SI.ind==='own'?((SI.own.ind||'').trim()||'其他產業'):indOf(SI.ind).name}
+function fv(i){const k='f'+i;if(SI[k]==='own')return (SI.own[k]||'').trim();const it=fieldItems(i).find(x=>x.id===SI[k]);return it?it.name:''}
+function titleDefaults(){
+  if(SI.edited)return;
+  const t=SI.type;let a='',b='';
+  if(t==='web'){a=fv(0);b=fv(2)}else if(t==='model'){a=(fv(2).split('、')[0]||'');b=fv(0)?fv(0)+'推薦':''}else{a=fv(2);b=''}
+  SI.title=a;SI.subt=b;const x=$('#tTitle'),y=$('#tSub');if(x){x.value=a;y.value=b}
+}
+function resetFields(){
+  for(let i=0;i<3;i++){const its=fieldItems(i);SI['f'+i]=its.length?its[0].id:'own'}
+}
+function imgHook(k){
+  if(k==='type'){const T=typeOf(SI.type);SI.role=T.role;if(T.size)SI.size=T.size;resetFields();renderBuilder('img');titleDefaults();return true}
+  if(k==='ind'){resetFields();renderBuilder('img');titleDefaults();return true}
+  if(IMG_SLOTS[k].auto)titleDefaults();
+  return false;
+}
 
 /* ================= Notebook 詞庫 ================= */
 const NB_SLOTS={
@@ -672,22 +721,24 @@ let imgTab='full';
 
 /* ================= 通用拼裝台 ================= */
 const B={
- img:{S:()=>SI,slots:IMG_SLOTS,groups:IMG_GROUPS,items:imgItems,save:()=>store.set('img',SI),after:renderImg},
+ img:{S:()=>SI,slots:IMG_SLOTS,groups:IMG_GROUPS,items:imgItems,save:()=>store.set('img2',SI),after:renderImg},
  nb:{S:()=>SN,slots:NB_SLOTS,groups:NB_GROUPS,items:k=>NB_SLOTS[k].items,save:()=>store.set('nb',SN),after:renderNb}
 };
 function isSel(S,k,id){const v=S[k];return Array.isArray(v)?v.includes(id):v===id}
 function slotHTML(b,k){
   const cfg=B[b],s=cfg.slots[k],S=cfg.S(),its=cfg.items(k);
+  if(s.show&&!s.show())return '';
+  const fn=x=>typeof x==='function'?x():x,label=fn(s.label),hint=fn(s.hint),ph=fn(s.own);
   const chips=its.map(it=>{
     const sw=it.c?`<span class="sw2">${it.c.map(c=>`<em style="background:${c}"></em>`).join('')}</span>`:'';
-    const sub=it.d&&(k==='role'||k==='aud')?`<small>${esc(it.d)}</small>`:'';
+    const sub=it.d&&(k==='role'||k==='aud'||s.big)?`<small>${esc(it.d)}</small>`:'';
     return `<button type="button" class="chip" data-b="${b}" data-k="${k}" data-id="${esc(it.id)}" aria-pressed="${isSel(S,k,it.id)}">${sw}<span>${esc(it.name)}${sub}</span></button>`;
   }).join('');
   const none=s.opt&&!s.multi?`<button type="button" class="chip none" data-b="${b}" data-k="${k}" data-id="" aria-pressed="${S[k]===''}">不指定</button>`:'';
   const own=s.tuner?`<button type="button" class="chip own" data-b="${b}" data-k="${k}" data-id="own" aria-pressed="${S[k]==='own'}">🎨 自己調色</button>`:s.own?`<button type="button" class="chip own" data-b="${b}" data-k="${k}" data-id="own" aria-pressed="${S[k]==='own'}">✎ ${s.ownLabel||'自己填'}</button>`:'';
-  const ownIn=s.tuner?tunerHTML(b,k):s.own?`<input class="ownin${S[k]==='own'?' on':''}" data-b="${b}" data-own="${k}" maxlength="24" value="${esc(S.own[k]||'')}" placeholder="${esc(s.own)}" aria-label="${s.label}自己填">`:'';
+  const ownIn=s.tuner?tunerHTML(b,k):s.own?`<input class="ownin${S[k]==='own'?' on':''}" data-b="${b}" data-own="${k}" maxlength="24" value="${esc(S.own[k]||'')}" placeholder="${esc(ph)}" aria-label="${label}自己填">`:'';
   const note=k==='elems'?`<p class="slot-note">再點一次可取消；選第 4 張會換掉最早選的那張。</p>`:'';
-  return `<div class="slot" data-slot="${b}-${k}"><div class="slot-h"><h4>${s.label}<em>${s.hint}</em></h4><button type="button" class="btn small" data-b="${b}" data-spin="${k}">🎲 抽</button></div><div class="chips">${chips}${none}${own}</div>${ownIn}${note}</div>`;
+  return `<div class="slot" data-slot="${b}-${k}"><div class="slot-h"><h4>${label}<em>${hint}</em></h4><button type="button" class="btn small" data-b="${b}" data-spin="${k}">🎲 抽</button></div><div class="chips${s.big?' big':''}">${chips}${none}${own}</div>${ownIn}${note}</div>`;
 }
 function renderBuilder(b){
   const cfg=B[b];
@@ -729,11 +780,6 @@ function paintTuner(b,k){
 }
 function tintOf(hex,amt){const [h,s,l]=hex2hsl(hex);return hsl2hex(h,Math.round(s*.6),Math.min(95,l+(100-l)*amt))}
 function shadeOf(hex){const [h,s,l]=hex2hsl(hex);return hsl2hex(h,s,Math.max(12,l*.45))}
-function topicDefaults(){
-  if(SI.edited)return;
-  const t=indOf(SI.ind).topics.find(x=>x.id===SI.topic);
-  if(t){SI.title=t.t;SI.subt=t.s;const a=$('#tTitle'),c=$('#tSub');if(a){a.value=t.t;c.value=t.s}}
-}
 function setVal(b,k,id,quiet){
   const cfg=B[b],S=cfg.S(),s=cfg.slots[k];
   if(s.multi){
@@ -741,17 +787,12 @@ function setVal(b,k,id,quiet){
     if(i>=0)a.splice(i,1);else{a.push(id);if(a.length>s.multi)a.shift()}
     S[k]=a;
   }else S[k]=id;
-  if(b==='img'&&k==='ind'){
-    const ts=imgItems('topic');if(!ts.length){SI.topic='own';if(!SI.edited){SI.title=(SI.own.topic||'').trim();SI.subt='';const a=$('#tTitle'),c=$('#tSub');if(a){a.value=SI.title;c.value=''}}}else if(SI.topic!=='own'||quiet)SI.topic=ts[0].id;
-    const box=document.querySelector('[data-slot="img-topic"]');
-    if(box)box.outerHTML=slotHTML('img','topic');
-    topicDefaults();
-  }
-  if(b==='img'&&k==='topic')topicDefaults();
+  if(b==='img'&&imgHook(k)){if(!quiet){cfg.save();cfg.after()}return}
   refreshSlot(b,k);
   if(b==='nb')markPresets();
   if(!quiet){cfg.save();cfg.after()}
 }
+function spinKeys(b){return Object.keys(B[b].slots).filter(k=>!(b==='img'&&(k==='type'||k==='ind'))&&!(B[b].slots[k].show&&!B[b].slots[k].show()))}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function spinVal(b,k){
   const cfg=B[b],S=cfg.S(),s=cfg.slots[k],its=cfg.items(k).map(i=>i.id);
@@ -776,12 +817,12 @@ function spin(b,keys){
 document.addEventListener('click',e=>{
   const c=e.target.closest('.chip[data-b]');
   if(c){const b=c.dataset.b,k=c.dataset.k,id=c.dataset.id;
-    if(b==='img'&&k==='topic')SI.edited=false;
+    if(b==='img'&&(IMG_SLOTS[k].auto||k==='type'||k==='ind'))SI.edited=false;
     setVal(b,k,id);
     if(id==='own'){const S=B[b].S();if(B[b].slots[k].tuner&&!okHex(S.own[k])){S.own[k]=paintTuner(b,k);B[b].save();B[b].after()}const oi=document.querySelector(`[data-own="${k}"][data-b="${b}"]`);if(oi)oi.focus()}
     return}
   const sp=e.target.closest('[data-spin]');if(sp){spin(sp.dataset.b,[sp.dataset.spin]);return}
-  const sa=e.target.closest('[data-spinall]');if(sa){const b=sa.dataset.spinall;spin(b,Object.keys(B[b].slots).filter(k=>!(b==='img'&&k==='ind')));toast('🎲 整組重抽！');return}
+  const sa=e.target.closest('[data-spinall]');if(sa){const b=sa.dataset.spinall;spin(b,spinKeys(b));toast('🎲 整組重抽！');return}
   const cp=e.target.closest('[data-copy]');if(cp){copyNow(cp.dataset.copy);return}
   const go=e.target.closest('[data-go]');if(go){show(go.dataset.go,true);return}
   const ex=e.target.closest('[data-copy-ex]');if(ex){copyText(EXS[+ex.dataset.copyEx],'已複製範例指令');return}
@@ -795,7 +836,7 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.t){const tu=t.closest('.tuner'),b=tu.dataset.tb,k=tu.dataset.tk,S=B[b].S();S.own[k]=paintTuner(b,k);if(S[k]!=='own'){S[k]='own';refreshSlot(b,k)}if(b==='nb')markPresets();B[b].save();B[b].after();return}
   if(t.dataset.own){const b=t.dataset.b,S=B[b].S();S.own[t.dataset.own]=t.value;if(S[t.dataset.own]!=='own')setVal(b,t.dataset.own,'own',true);
-    if(b==='img'&&t.dataset.own==='topic'&&!SI.edited){SI.title=t.value.trim();SI.subt='';const a=$('#tTitle'),c=$('#tSub');if(a){a.value=SI.title;c.value=''}}B[b].save();B[b].after();if(b==='nb')markPresets();return}
+    if(b==='img'&&IMG_SLOTS[t.dataset.own].auto)titleDefaults();B[b].save();B[b].after();if(b==='nb')markPresets();return}
   if(t.id==='tTitle'||t.id==='tSub'){SI.title=$('#tTitle').value;SI.subt=$('#tSub').value;SI.edited=true;B.img.save();renderImg()}
 });
 
@@ -807,42 +848,55 @@ function pickI(k){
     const t=(S.own[k]||'').trim();return t?{name:t,own:1}:null}
   return imgItems(k).find(i=>i.id===S[k])||null;
 }
+function imgRatio(){
+  if(SI.type==='card'){const p=fv(1);return PLAT_R[p]||'依平台建議尺寸'}
+  const s=pickI('size');return s?s.r:'1:1 方形';
+}
 function imgLines(){
-  const r=pickI('role'),ind={name:indName()},tp=pickI('topic'),u=pickI('use'),a=pickI('aud'),st=pickI('style'),co=pickI('color');
-  const el=SI.elems.map(id=>IMG_SLOTS.elems.items.find(i=>i.id===id)).filter(Boolean).map(i=>i.name);
+  const r=pickI('role'),T=typeOf(SI.type),ind=indName(),st=pickI('style'),co=pickI('color');
+  const v0=fv(0)||'（'+T.f[0].l+'）',v1=fv(1)||'（'+T.f[1].l+'）',v2=fv(2)||'（'+T.f[2].l+'）',ratio=imgRatio();
   const L=[];
   L.push(['a',`你是一位«${r?r.name:'設計師'}»${r&&r.d?`，${r.d}`:''}。`]);
-  const topic=tp?(tp.own||/^苗栗/.test(tp.name)?tp.name:'苗栗'+tp.name):'苗栗在地主題';
-  L.push(['t',`我要為«${topic}»（«${ind.name}»）製作一張«${u?u.name:'宣傳圖'}»，給«${a?a.name:'一般大眾'}»看${a&&a.d?`（${a.d}）`:''}。`]);
   const m=[];
-  if(st)m.push(`風格：«${st.L||st.name}»。`);
+  if(T.id==='web'){
+    L.push(['t',`我要為苗栗«${ind}»的«${v0}»製作一張網站上架宣傳圖，吸引正在找的人點進來看。`]);
+    m.push(`主要特點：用 3～4 個圖示條列«${v1}»。`);
+    m.push(`議題連結：副標扣合«${v2}»，讓人覺得跟自己有關。`);
+    m.push('右下角放一個行動按鈕「立即了解」。');
+  }else if(T.id==='model'){
+    L.push(['t',`我要製作一張«${v0}»«${v1}»的代言推廣圖，替苗栗«${ind}»宣傳。`]);
+    m.push(`人物：«${v0}»，台灣人、表情自然、笑容親切；人物為 AI 生成的虛擬模特，不要像任何真實名人。`);
+    m.push(`傳遞氛圍：«${v2}»，畫面加 2～3 個對話框短句呈現這個感覺。`);
+  }else{
+    L.push(['t',`我要把「«${v2}»」做成一張«${v1}»的乾貨圖卡（苗栗«${ind}»），讓人想收藏轉傳。`]);
+    m.push(`設計風格：«${v0}»。`);
+    m.push('資訊分區塊排版，每區一個小圖示加一句短文字；如果有附上原始資料，完整呈現、不可增刪數字。');
+    m.push('底部加一行「小提醒」。');
+  }
+  if(st&&T.id!=='card')m.push(`畫面風格：«${st.L||st.name}»。`);
   if(co)m.push(co.own?`配色：主色«${co.c[0]}»，搭配同色系淺色（${co.c[1]}）與深色（${co.c[2]}）。`:`配色：以«${co.name}»為主${co.c?`（${co.c.join('、')}）`:''}。`);
-  if(el.length)m.push(`畫面元素：放入«${el.join('»、«')}»，元素不要太多，主角清楚。`);
-  if(u&&u.r)m.push(`尺寸與版面：«${u.r}»，${u.lay}。`);
+  m.push(`尺寸：«${ratio}»。`);
   const tt=SI.title.trim(),sb=SI.subt.trim();
-  if(tt||sb)m.push(`圖上文字只放：${tt?`主標「«${tt}»」`:''}${tt&&sb?'、':''}${sb?`副標「«${sb}»」`:''}。文字使用繁體中文，字要清楚、正確，不要出現其他多餘文字或英文。`);
-  else m.push('畫面不要放任何文字。');
+  if(tt||sb)m.push(`圖上文字：${tt?`主標「«${tt}»」`:''}${tt&&sb?'、':''}${sb?`副標「«${sb}»」`:''}。文字使用繁體中文，字要清楚、正確，不要出現其他多餘文字或英文。`);
   m.forEach((x,i)=>L.push([i===0?'m':'',x]));
   return L;
 }
 function imgShort(){
-  const tp=pickI('topic'),u=pickI('use'),st=pickI('style'),co=pickI('color');
-  const el=SI.elems.map(id=>IMG_SLOTS.elems.items.find(i=>i.id===id)).filter(Boolean).map(i=>i.name);
-  let s=`幫我畫一張«${u?u.r:''}»的«${u?u.name:'宣傳圖'}»，主題«${tp?tp.name:'苗栗'}»，«${st?st.name:''}»風格、«${co?co.name:''}»配色`;
-  if(el.length)s+=`，畫面有«${el.join('、')}»`;
-  if(SI.title.trim())s+=`，主標「«${SI.title.trim()}»」（繁體中文）`;
-  return s+'。';
+  const T=typeOf(SI.type),ratio=imgRatio(),st=pickI('style'),co=pickI('color');
+  const col=co?(co.own?co.c[0]:co.name):'';
+  if(T.id==='web')return `用你的實力，畫一張叫好又叫座的網站上架宣傳圖，物件是「«${fv(0)||'物件名稱'}»」，特點是«${fv(1)}»，«${ratio}»。`;
+  if(T.id==='model')return `用你的實力創作一張叫好叫座的«${fv(0)||'人物'}»代言宣傳照，«${fv(1)}»，傳遞«${fv(2)}»的氛圍，«${ratio}»。`;
+  return `給我«${ratio}»的«${fv(1)||'社群'}»乾貨圖卡，主題「«${fv(2)||'主題'}»」，«${fv(0)}»風格${col?`，重點色用«${col}»`:''}。`;
 }
 function fixList(){
-  const u=pickI('use');const alt=u&&u.id==='story'?'1:1 方形 IG 貼文':'9:16 限時動態';
-  return [
-    `圖上的字有錯，請把主標改成「${SI.title.trim()||'（正確文字）'}」，其他地方都不要動。`,
-    '畫面太擠了，請減少元素、增加留白，讓主標更明顯。',
-    `請把這張圖改成 ${alt} 的尺寸，內容與風格不變，重新安排版面。`,
-    '請用同樣的設定，給我 3 個不同構圖的版本。',
-    '請把人物改成台灣人，表情自然、不要過度完美。',
-    '請把這張圖的風格整理成一段可重複使用的指令，我下次做同系列的圖可以沿用。'
-  ];
+  const T=typeOf(SI.type);
+  const base=[`圖上的字有錯，請把主標改成「${SI.title.trim()||'（正確文字）'}」，其他地方都不要動。`,'畫面太擠了，請減少元素、增加留白，讓主標更明顯。'];
+  const by={
+    web:['請保留我上傳的商品／場景照片原貌，只重新排版和加上文字。','請改成 9:16 限時動態尺寸，內容與風格不變，重新安排版面。','請用同樣的設定，給我 3 個不同構圖的版本。'],
+    model:['請把人物改成台灣人，表情更自然、不要過度完美。','請換一個動作：人物看向鏡頭、手指向產品。','對話框文字太長了，每句改成 8 個字以內。'],
+    card:['請把這張圖卡延伸成 IG 輪播 5 頁：封面、3 頁內容、最後一頁行動呼籲。','圖示風格不統一，請全部改成同一種線條粗細。','請把數字放大、用重點色標出來。']
+  }[T.id];
+  return base.concat(by,['請把這張圖的風格整理成一段可重複使用的指令，我下次做同系列的圖可以沿用。']);
 }
 function imgText(){
   if(imgTab==='short')return plain(imgShort());
@@ -864,16 +918,25 @@ function renderImg(){
   renderMock();
 }
 function renderMock(){
-  const u=pickI('use')||IMG_SLOTS.use.items[0],co=pickI('color'),c=co&&co.c?co.c:['#603e8d','#ffffff','#36c2b4'];
-  const rr={'1:1 方形':[1,1],'2:3 直式':[2,3],'9:16 直式':[9,16],'16:9 橫式':[16,9],'3:4 直式':[3,4],'3:2 橫式':[3,2],'4:5 直式':[4,5]}[u.r]||[1,1];
-  const W=rr[0]>=rr[1]?140:Math.round(140*rr[0]/rr[1]*1.15);
+  const T=typeOf(SI.type),ratio=imgRatio(),co=pickI('color'),c=co&&co.c?co.c:['#603e8d','#ffffff','#36c2b4'];
+  const m=ratio.match(/([\d.]+):([\d.]+)/);const rr=m?[+m[1],+m[2]]:/A4/.test(ratio)?[210,297]:[1,1];
+  const wide=rr[0]>rr[1]*1.05,sq=Math.abs(rr[0]-rr[1])<.05*rr[1];
+  const W=wide?150:Math.round(150*rr[0]/rr[1]*1.15);
   const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8&255)*587)+((n&255)*114))/1000};
   const bg=c[1],fg=lum(bg)>150?c[0]:'#fff',acc=c[2]||c[0];
   const t=esc(SI.title.trim()||'主標'),s=esc(SI.subt.trim());
   let inner='';
-  if(u.sh==='wide')inner=`<div class="mt" style="top:28%;right:48%;color:${fg}">${t}</div>${s?`<div class="ms" style="top:62%;right:48%;color:${fg}">${s}</div>`:''}<div class="mv" style="right:6%;top:12%;bottom:12%;width:40%;background:${c[0]};opacity:.85"></div><div class="mv" style="right:12%;top:30%;width:16%;height:30%;border-radius:50%;background:${acc}"></div>`;
-  else inner=`<div class="mt" style="top:7%;color:${fg}">${t}</div>${s?`<div class="ms" style="top:${u.sh==='story'?'17%':'22%'};color:${fg}">${s}</div>`:''}<div class="mv" style="left:12%;right:12%;top:${u.sh==='sq'?'38%':'34%'};bottom:${u.sh==='sq'?'8%':'22%'};background:${c[0]};opacity:.85"></div><div class="mv" style="left:40%;width:20%;aspect-ratio:1;top:${u.sh==='sq'?'52%':'45%'};border-radius:50%;background:${acc}"></div>${u.sh!=='sq'?`<div class="mi" style="bottom:8%;background:${acc}"></div>`:''}`;
-  $('#mockWrap').innerHTML=`<div class="mock" style="width:${W}px;aspect-ratio:${rr[0]}/${rr[1]};background:${bg};${lum(bg)>235?'outline:1px solid #e4dfee;':''}">${inner}</div><div class="mock-cap"><b>${esc(u.name)}｜${esc(u.r)}</b><span>${esc(u.lay)}。</span><span>色塊是版面示意，實際畫面由 ChatGPT 生成。</span></div>`;
+  if(T.id==='model'){
+    inner=`<div class="mt" style="top:6%;color:${fg}">${t}</div><div class="mv" style="left:30%;width:40%;aspect-ratio:1;top:${wide?'32%':'30%'};border-radius:50%;background:${c[0]}"></div><div class="mv" style="left:20%;right:20%;top:${wide?'62%':'52%'};bottom:0;border-radius:40% 40% 0 0;background:${c[0]};opacity:.85"></div><div class="mv" style="left:4%;top:${wide?'34%':'30%'};width:26%;height:9%;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></div><div class="mv" style="right:4%;top:${wide?'48%':'42%'};width:26%;height:9%;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></div>`;
+  }else if(T.id==='card'){
+    inner=`<div class="mt" style="top:6%;color:${fg}">${t}</div>`+[0,1,2].map(i=>`<div class="mv" style="left:8%;right:8%;top:${30+i*21}%;height:16%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)"></div><div class="mv" style="left:12%;top:${33+i*21}%;width:10%;aspect-ratio:1;border-radius:50%;background:${acc}"></div>`).join('');
+  }else if(wide){
+    inner=`<div class="mt" style="top:24%;right:48%;color:${fg}">${t}</div>${s?`<div class="ms" style="top:58%;right:48%;color:${fg}">${s}</div>`:''}<div class="mv" style="right:6%;top:12%;bottom:12%;width:40%;background:${c[0]};opacity:.85"></div><div class="mi" style="left:auto;right:6%;width:20%;bottom:4%;height:8%;background:${acc}"></div>`;
+  }else{
+    inner=`<div class="mt" style="top:7%;color:${fg}">${t}</div>${s?`<div class="ms" style="top:${sq?'24%':'18%'};color:${fg}">${s}</div>`:''}<div class="mv" style="left:10%;right:10%;top:34%;bottom:${sq?'20%':'26%'};background:${c[0]};opacity:.85"></div><div class="mi" style="left:auto;right:8%;width:30%;bottom:6%;background:${acc}"></div>`;
+  }
+  const lay={web:'主標＋主視覺，特點用圖示條列，右下角行動按鈕',model:'人物為主角，旁邊 2～3 個對話框',card:'標題在上，內容分區塊，每區一個圖示'}[T.id];
+  $('#mockWrap').innerHTML=`<div class="mock" style="width:${W}px;aspect-ratio:${rr[0]}/${rr[1]};background:${bg};${lum(bg)>235?'outline:1px solid #e4dfee;':''}">${inner}</div><div class="mock-cap"><b>${esc(T.name)}｜${esc(ratio)}</b><span>${esc(lay)}。</span><span>色塊是版面示意，實際畫面由 ChatGPT 生成。</span></div>`;
 }
 
 /* ================= Notebook 輸出 ================= */
@@ -948,7 +1011,7 @@ function show(v,scroll){
 }
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 const bk=()=>cur==='image'?'img':'nb';
-$('#dSpin').addEventListener('click',()=>{const b=bk();spin(b,Object.keys(B[b].slots).filter(k=>!(b==='img'&&k==='ind')));toast('🎲 整組重抽！')});
+$('#dSpin').addEventListener('click',()=>{const b=bk();spin(b,spinKeys(b));toast('🎲 整組重抽！')});
 $('#dSee').addEventListener('click',()=>{$('#out-'+bk()).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 $('#dCopy').addEventListener('click',()=>copyNow(bk()));
 
