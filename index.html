@@ -286,6 +286,14 @@ footer b{color:var(--purple);font-family:var(--f-disp)}
 .slot-h .btn{flex:none;white-space:nowrap}
 .mock .mv[style*="999px"]{outline:1px solid rgba(0,0,0,.18)}
 
+@media (max-width:980px){
+  html{scroll-padding-top:64px;scroll-padding-bottom:96px}
+  .dock{transition:transform .22s ease;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .dock.away{transform:translateY(calc(100% + 4px))}
+  .dock .btn{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){.dock{transition:none}}
+
 /* 04 轉職準備 */
 .cr-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .cr-why .k{font-weight:800;color:var(--purple);font-family:var(--f-disp);font-size:16px;display:block;margin-bottom:4px}
@@ -1140,6 +1148,15 @@ document.addEventListener('click',e=>{
 render();
 })();
 
+/* 手機底部列：往下滑時收起，往上滑或滑到底時再出現，避免擋住選項 */
+(function dockAway(){const d=$('#dock');let last=scrollY,t;
+  addEventListener('scroll',()=>{const y=scrollY,dy=y-last;
+    if(dy>6)d.classList.add('away');else if(dy<-6)d.classList.remove('away');
+    if(innerHeight+y>=document.documentElement.scrollHeight-40)d.classList.remove('away');
+    last=y},{passive:true});
+  document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))d.classList.add('away')});
+  document.addEventListener('focusout',()=>d.classList.remove('away'));
+})();
 renderBuilder('img');renderBuilder('nb');renderPresets();renderImg();renderNb();
 show(location.hash.slice(1)||'atm');
 })();
