@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>AI 職場圖文簡報工坊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23603e8d'/><path d='M10 46 26 24l9 12 8-10 11 20z' fill='%2336c2b4'/><rect x='12' y='48' width='40' height='5' rx='2.5' fill='%23fff'/><path d='M50 6q0 8 8 8q-8 0-8 8q0-8-8-8q8 0 8-8z' fill='%23ffc94a'/></svg>">
+<meta name="description" content="苗栗職場人士 AI 指令課：用 ATM（角色／目標／方法）拼出 ChatGPT 製圖指令與 Gemini Notebook 簡報指令">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Layout: 依 AI效能實驗室 CIS v1.0 —— 效能紫主橫幅（文字在左、開口弧在右）、雲白＋晨霧紫大面積留白、火花黃只給行動按鈕、清新青只做圖形；產生器左欄步驟、右欄黏住的輸出 */
+:root{
+  --bg:#ffffff; --mist:#efeaf7; --panel:#ffffff; --ink:#2e2640; --muted:#615a72; --line:#e4dfee; --well:#f6f3fb;
+  --purple:#603e8d; --purple-80:#806599; --purple-40:#bfb2d1; --on-purple:#ffffff;
+  --yellow:#ffc94a; --on-yellow:#2e2640; --teal:#36c2b4;
+  --tag-a:#603e8d; --tag-t:#2e2640; --tag-m:#2e2640;
+  --ok:#2c7a5f; --bad:#b4392f;
+  --f-disp:"Nunito","Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-body:"Nunito","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1b1626; --mist:#262038; --panel:#221c30; --ink:#efeaf7; --muted:#b4abc6; --line:#3a3150; --well:#1f1a2c;
+  --purple:#b9a3dc; --purple-80:#a48cc9; --purple-40:#5a4a78; --on-purple:#ffffff;
+  --yellow:#ffc94a; --on-yellow:#2e2640; --teal:#36c2b4;
+  --tag-a:#cdb9ef; --tag-t:#2e2640; --tag-m:#2e2640;
+  --ok:#7fd3b0; --bad:#f19a90;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1b1626; --mist:#262038; --panel:#221c30; --ink:#efeaf7; --muted:#b4abc6; --line:#3a3150; --well:#1f1a2c;
+  --purple:#b9a3dc; --purple-80:#a48cc9; --purple-40:#5a4a78; --on-purple:#ffffff;
+  --yellow:#ffc94a; --on-yellow:#2e2640; --teal:#36c2b4;
+  --tag-a:#cdb9ef; --tag-t:#2e2640; --tag-m:#2e2640;
+  --ok:#7fd3b0; --bad:#f19a90;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.35}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+a{color:var(--purple)}
+
+/* 主橫幅：效能紫底（固定品牌色，兩種主題相同） */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#603e8d}
+.hero{background:#603e8d;color:#fff;position:relative;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:14px;position:relative}
+.brandline{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.04em}
+.brandline .dot{width:6px;height:6px;border-radius:50%;background:#ffc94a}
+.chibi{display:block;height:84px;width:auto}
+.hero h1{font-family:var(--f-disp);font-weight:700;font-size:clamp(21px,3vw,32px);letter-spacing:.03em;line-height:1.3;margin-top:4px}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--panel);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:13px 14px 11px;cursor:pointer;font-size:15px;color:var(--muted);white-space:nowrap;font-weight:500}
+.nav button b{font-family:"Nunito",sans-serif;font-weight:800;margin-right:6px;color:var(--purple-40)}
+.nav button[aria-selected="true"]{color:var(--purple);font-weight:700;border-bottom-color:var(--purple)}
+.nav button[aria-selected="true"] b{color:var(--purple)}
+main{padding-block:20px 72px}
+
+/* 章節標題：青色編號＋紫色標題（CIS 版式） */
+.vh{margin-bottom:16px;display:grid;gap:4px}
+.vh h2{font-family:var(--f-disp);font-size:clamp(22px,2.6vw,28px);font-weight:700;color:var(--purple);letter-spacing:.03em;display:flex;align-items:baseline;gap:14px}
+.vh h2 .no{font-family:"Nunito",sans-serif;font-weight:800;color:var(--teal)}
+.vh p{color:var(--muted);max-width:68ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.card.mist{background:var(--mist);border-color:transparent}
+.note{font-size:13px;color:var(--muted)}
+.callout{background:var(--mist);border-left:5px solid var(--yellow);border-radius:0 12px 12px 0;padding:12px 16px;color:var(--ink)}
+.callout b{color:var(--purple)}
+.spark{display:inline-block;width:.95em;height:.95em;vertical-align:-.1em;flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--purple);background:transparent;color:var(--purple);border-radius:999px;padding:8px 18px;cursor:pointer;font-size:14.5px;font-weight:700;line-height:1.3;text-decoration:none}
+.btn:hover{background:var(--mist)}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+.btn.primary:hover{filter:brightness(.96)}
+.btn.small{padding:4px 12px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* 01 ATM */
+.atm3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.atmc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-content:start;align-items:center}
+.atmc>:not(.big){grid-column:2}
+.atmc .big{grid-row:1/4;font-family:"Nunito",sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--purple)}
+.atmc h3{font-family:var(--f-disp);font-size:19px;color:var(--purple)}
+.atmc p{color:var(--ink)}
+.atmc .q{font-size:14px;color:var(--muted)}
+.lbl{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;line-height:1.5;white-space:nowrap}
+.lbl.a{background:var(--purple);color:#fff}
+:root[data-theme="dark"] .lbl.a{color:#2e2640}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lbl.a{color:#2e2640}}
+.lbl.t{background:var(--yellow);color:#2e2640}
+.lbl.m{background:var(--teal);color:#2e2640}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.vs h3{font-size:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink)}
+.badge{font-size:12.5px;font-weight:700;padding:2px 12px;border-radius:999px;border:1.5px solid}
+.badge.bad{color:var(--muted);border-color:var(--line)}
+.badge.ok{color:var(--purple);border-color:var(--purple)}
+.bubble{margin-top:12px;background:var(--well);border-radius:14px;padding:10px 14px;font-weight:500;width:fit-content;max-width:100%}
+.aiout{margin-top:12px;border-left:3px solid var(--line);padding-left:12px;color:var(--muted);font-size:14.5px}
+.aiout b{color:var(--ink)}
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.ex{display:grid;gap:10px;align-content:start}
+.ex h3{font-size:17px;color:var(--purple);font-family:var(--f-disp)}
+.exline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-weight:500;line-height:1.6}
+.hl{color:var(--purple);font-weight:700;background:linear-gradient(transparent 68%,rgba(255,201,74,.55) 68%)}
+.sub{font-family:var(--f-disp);font-size:21px;font-weight:700;color:var(--purple);margin:28px 0 2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;text-align:left;line-height:1.45;color:var(--ink)}
+.chip:hover{border-color:var(--purple-40)}
+.chip[aria-pressed="true"]{background:var(--mist);border-color:var(--purple);color:var(--purple);font-weight:700}
+
+/* 產業對照表 */
+.inds{display:grid;gap:8px;margin-top:10px}
+.indr{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.indr h4{font-family:var(--f-disp);color:var(--purple);font-size:16px;display:flex;gap:8px;align-items:center}
+.indr h4 i{font-style:normal;font-size:20px}
+.indr p{font-size:14.5px}
+.indr p b{display:none;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.indr.h{background:none;border:0;padding:0 14px;font-size:12.5px;color:var(--muted);font-weight:700}
+.exline .lbl{min-width:58px;text-align:center}
+.book{font-size:13px;color:var(--muted);margin-top:-2px}
+
+/* 拼裝台 */
+.builder{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.groups{display:grid;gap:14px}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.group-h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--mist)}
+.group-h .tag{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:"Nunito",sans-serif;font-weight:800;font-size:19px}
+.g-a .tag{background:#603e8d;color:#fff}.g-t .tag{background:var(--yellow);color:#2e2640}.g-m .tag{background:var(--teal);color:#2e2640}
+.group-h h3{font-family:var(--f-disp);font-size:18px;color:var(--purple)}
+.group-h small{color:var(--muted);font-size:13px}
+.slot{padding:12px 16px 14px;border-top:1px solid var(--line)}
+.group-h+.slot{border-top:0}
+.slot-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.slot-h h4{font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.slot-h h4 em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.chip small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);line-height:1.35}
+.chip[aria-pressed="true"] small{color:var(--purple-80)}
+.chip .sw2{display:inline-flex;border-radius:999px;overflow:hidden;flex:none}
+.chip .sw2 em{width:11px;height:16px;display:block}
+.chip.own{border-style:dashed}
+.chip.none{color:var(--muted)}
+.chip.roll{animation:roll .12s ease}
+@keyframes roll{from{transform:translateY(-3px)}to{transform:none}}
+.ownin{display:none;margin-top:8px;width:100%;border:1.5px solid var(--purple);border-radius:10px;padding:8px 12px;background:var(--panel);font-size:16px}
+.ownin.on{display:block}
+.ownin:focus{outline:none;box-shadow:0 0 0 3px var(--mist)}
+.slot.rolling .chips{opacity:.85}
+.slot-note{font-size:12.5px;color:var(--muted);margin-top:6px}
+.txtf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.txtf label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.txtf input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel);font-size:16px;font-weight:400;color:var(--ink)}
+.txtf input:focus{border-color:var(--purple);outline:none}
+
+.out{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);display:grid;gap:12px;max-height:calc(100vh - 72px);overflow:auto;overscroll-behavior:contain;padding-bottom:4px}
+.spin{display:flex;gap:10px;flex-wrap:wrap}
+.spin .btn{flex:1;min-height:44px}
+.out-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 0;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 12px;border-radius:10px 10px 0 0;cursor:pointer;font-size:14px;color:var(--muted);font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--mist);color:var(--purple)}
+.out-body{background:var(--mist);padding:16px;margin:0 14px 14px;border-radius:0 12px 12px 12px;min-height:150px}
+.prompt{white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.85}
+.prompt .tag{display:inline-block;font-size:12px;font-weight:800;font-family:"Nunito",sans-serif;padding:0 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.prompt .tag.a{background:#603e8d;color:#fff}.prompt .tag.t{background:var(--yellow);color:#2e2640}.prompt .tag.m{background:var(--teal);color:#2e2640}
+.prompt .v{color:var(--purple);font-weight:700}
+.prompt.flash{animation:fl 1s ease}
+@keyframes fl{0%{box-shadow:0 0 0 3px var(--yellow)}100%{box-shadow:0 0 0 0 transparent}}
+.out-foot{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
+.fu{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.fu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.lab{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+
+/* 版面示意 */
+.mock-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mock{width:120px;max-height:150px;border-radius:8px;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(46,38,64,.15);container-type:inline-size;font-family:"Noto Sans TC",sans-serif}
+.mock .mt{position:absolute;left:8%;right:8%;font-weight:700;line-height:1.15;font-size:9cqw}
+.mock .ms{position:absolute;left:8%;right:8%;font-size:5.5cqw;opacity:.85}
+.mock .mv{position:absolute;border-radius:6px}
+.mock .mi{position:absolute;left:8%;right:8%;height:7%;border-radius:4px;opacity:.9}
+.mock-cap{font-size:13.5px;display:grid;gap:4px}
+.mock-cap b{color:var(--purple)}
+.mock-cap span{color:var(--muted);font-size:13px}
+
+/* Notebook */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.flow .card{display:grid;gap:4px}
+.flow .k{font-family:"Nunito",sans-serif;font-weight:800;color:var(--teal);font-size:13px;letter-spacing:.08em}
+.flow h3{font-family:var(--f-disp);color:var(--purple);font-size:18px}
+.flow p{font-size:14.5px}
+details.how{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+details.how summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--purple);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:"＋";font-weight:800;color:var(--teal)}
+details.how[open] summary::after{content:"－"}
+.how-body{padding:0 16px 16px;display:grid;gap:10px}
+.st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.st .n{width:30px;height:30px;border-radius:50%;background:#603e8d;color:#fff;display:grid;place-items:center;font-family:"Nunito",sans-serif;font-weight:800}
+.st h4{font-size:15.5px}
+.st p{font-size:14.5px;color:var(--ink)}
+.st .eg{margin-top:4px;font-size:13.5px;background:var(--mist);border-radius:8px;padding:6px 10px;color:var(--ink)}
+.st .eg b{color:var(--purple)}
+.qs{display:grid;gap:6px;margin-top:6px}
+.qs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--mist);border-radius:8px;padding:6px 10px;font-size:14px}
+.presets{display:grid;gap:10px;margin-bottom:14px}
+.pg{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:start}
+.pg>b{font-size:13.5px;color:var(--purple);padding-top:7px;display:flex;gap:6px;align-items:center}
+.pre{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;min-height:38px}
+.pre:hover{border-color:var(--purple-40)}
+.pre[aria-pressed="true"]{background:#603e8d;border-color:#603e8d;color:#fff;font-weight:700}
+.meter{display:grid;gap:6px;padding:0 14px 12px}
+.meter .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .2s}
+.meter .bar i.w{background:var(--yellow)}.meter .bar i.x{background:var(--bad)}
+.meter .txt{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
+.meter .ok{color:var(--ok)}.meter .w{color:#9a6a00}.meter .x{color:var(--bad)}
+.prompt .p{border-radius:4px;padding:0 2px}
+.prompt .p.aud{background:rgba(255,201,74,.45)}
+.prompt .p.sty,.prompt .p.col,.prompt .p.img{background:rgba(54,194,180,.28)}
+.prompt .p.foc{background:rgba(96,62,141,.16)}
+
+/* 手機底部列 */
+.dock{display:none}
+@media (max-width:980px){
+  .builder{grid-template-columns:minmax(0,1fr)}
+  .out{position:static;max-height:none;overflow:visible}
+  .atm3,.exs,.flow{grid-template-columns:minmax(0,1fr)}
+  .indr{grid-template-columns:minmax(0,1fr)}
+  .indr.h{display:none}
+  .indr p b{display:block}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(46,38,64,.12)}
+  .dock .btn{flex:1;min-height:44px;padding-inline:8px}
+  .dock[hidden]{display:none}
+  main{padding-bottom:110px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:720px){
+  .hero-in{padding-block:10px}
+  .chibi{height:64px}
+  .brandline{font-size:12px}
+  .vs,.txtf{grid-template-columns:minmax(0,1fr)}
+  .pg{grid-template-columns:minmax(0,1fr)}
+  .pg>b{padding-top:0}
+}
+@media (pointer:coarse){.chip,.btn.small{min-height:40px}}
+
+footer{background:var(--mist);padding-block:20px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--purple);font-family:var(--f-disp)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:#2e2640;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){.toast,.meter .bar i{transition:none}.chip.roll,.prompt.flash{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spark" viewBox="-20 -20 40 40"><path d="M0-19Q0 0 19 0Q0 0 0 19Q0 0-19 0Q0 0 0-19Z" fill="#ffc94a"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 60 34"><path d="M2 14C6 30 26 34 58 2C30 22 14 26 2 14Z" fill="#36c2b4"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap pad hero-in">
+    <div>
+      <div class="brandline"><span>AI效能實驗室｜秉軒老師</span><span class="dot"></span><span>實戰課程</span></div>
+      <h1>職場人的 AI 圖文與簡報應用</h1>
+    </div>
+    <svg class="chibi" viewBox="0 0 360 210" role="img" aria-label="Q版上班族拿著平板展示 AI 做好的簡報，旁邊是一張苗栗山景與草莓的海報">
+      <path d="M30 150A86 86 0 1 1 168 52" fill="none" stroke="#806599" stroke-width="6" stroke-linecap="round"/>
+      <path d="M66 210Q66 152 110 146Q154 152 154 210Z" fill="#2e2640"/>
+      <path d="M99 148L110 176L121 148Z" fill="#fff"/>
+      <rect x="104" y="150" width="12" height="4" rx="2" fill="#36c2b4"/>
+      <rect x="126" y="170" width="18" height="12" rx="2" fill="#ffc94a"/>
+      <circle cx="110" cy="95" r="47" fill="#f6d3b8"/>
+      <path d="M62 100Q56 46 110 42Q164 46 158 100Q156 76 140 66Q118 78 82 70Q68 80 62 100Z" fill="#2e2640"/>
+      <ellipse cx="93" cy="101" rx="5.5" ry="7" fill="#2e2640"/><ellipse cx="127" cy="101" rx="5.5" ry="7" fill="#2e2640"/>
+      <circle cx="95" cy="98" r="2" fill="#fff"/><circle cx="129" cy="98" r="2" fill="#fff"/>
+      <ellipse cx="83" cy="116" rx="7.5" ry="4.5" fill="#f2a3a8" opacity=".75"/><ellipse cx="137" cy="116" rx="7.5" ry="4.5" fill="#f2a3a8" opacity=".75"/>
+      <path d="M101 116Q110 130 119 116Q110 120 101 116Z" fill="#b4392f"/>
+      <path d="M146 166L176 140" stroke="#2e2640" stroke-width="15" stroke-linecap="round"/>
+      <g transform="rotate(-6 206 112)">
+        <rect x="164" y="74" width="88" height="64" rx="8" fill="#fff" stroke="#2e2640" stroke-width="4"/>
+        <rect x="172" y="82" width="38" height="6" rx="3" fill="#603e8d"/>
+        <rect x="172" y="93" width="26" height="4" rx="2" fill="#bfb2d1"/>
+        <rect x="176" y="114" width="9" height="16" rx="2" fill="#bfb2d1"/>
+        <rect x="189" y="106" width="9" height="24" rx="2" fill="#806599"/>
+        <rect x="202" y="98" width="9" height="32" rx="2" fill="#603e8d"/>
+        <path d="M218 128a14 14 0 1 1 14-14h-14z" fill="#36c2b4"/>
+        <path d="M218 114v-14a14 14 0 0 1 14 14z" fill="#ffc94a"/>
+      </g>
+      <circle cx="176" cy="138" r="9" fill="#f6d3b8"/>
+      <g transform="rotate(5 304 132)">
+        <rect x="262" y="78" width="84" height="108" rx="6" fill="#fff" stroke="#2e2640" stroke-width="4"/>
+        <rect x="270" y="86" width="68" height="58" rx="3" fill="#efeaf7"/>
+        <path d="M270 144L292 112L304 126L318 104L338 134V144Z" fill="#36c2b4"/>
+        <path d="M270 144L286 128L300 144Z" fill="#806599"/>
+        <path d="M318 132c-9 0-12 8-8 14 3 5 8 7 8 7s5-2 8-7c4-6 1-14-8-14z" fill="#e5414f"/>
+        <path d="M312 131q6-6 12 0q-6 3-12 0z" fill="#2c7a5f"/>
+        <rect x="270" y="152" width="50" height="7" rx="3.5" fill="#603e8d"/>
+        <rect x="270" y="164" width="34" height="5" rx="2.5" fill="#bfb2d1"/>
+        <rect x="270" y="173" width="42" height="5" rx="2.5" fill="#bfb2d1"/>
+      </g>
+      <rect x="0" y="6" width="96" height="28" rx="14" fill="#fff"/>
+      <text x="48" y="25" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="700" font-size="13" fill="#603e8d">圖文＋簡報！</text>
+      <use href="#i-spark" x="232" y="30" width="28" height="28"/>
+      <use href="#i-spark" x="340" y="60" width="18" height="18"/>
+      <use href="#i-tick" x="200" y="172" width="44" height="26"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="nav" aria-label="頁面">
+  <div class="wrap pad" role="tablist">
+    <button role="tab" data-go="atm" aria-selected="true"><b>01</b>ATM 架構</button>
+    <button role="tab" data-go="image" aria-selected="false"><b>02</b>製圖指令拼裝台</button>
+    <button role="tab" data-go="slides" aria-selected="false"><b>03</b>Notebook 簡報指令</button>
+  </div>
+</nav>
+
+<main class="wrap pad">
+
+<section data-v="atm">
+  <div class="vh">
+    <h2><span class="no">01</span>有效指令架構 ATM</h2>
+    <p>AI 不是不會做，是不知道你要什麼。每次下指令前，先把這三件事講清楚。</p>
+  </div>
+  <div class="atm3">
+    <div class="card mist atmc"><span class="big">A</span><h3>角色</h3><p>請 AI 扮演什麼專家、高手、達人？</p><span class="q">例：作家洪震宇、20 年經驗部落客行銷專家</span></div>
+    <div class="card mist atmc"><span class="big">T</span><h3>目標</h3><p>你期待達成什麼事情、任務、目的？</p><span class="q">例：推廣苗栗竹南鎮的宜居</span></div>
+    <div class="card mist atmc"><span class="big">M</span><h3>方法</h3><p>有什麼資料、條件，讓 AI 做得更好？</p><span class="q">例：分析撰文主軸、亮眼大綱、相關佐證</span></div>
+  </div>
+
+  <h2 class="sub">課堂兩個苗栗範例</h2>
+  <p class="note">畫底線的字，換成你自己的公司、產品、地點就能用。</p>
+  <div class="vs" style="margin-top:10px">
+    <div class="card ex">
+      <h3>推廣竹南宜居</h3>
+      <div class="exline"><span class="lbl a">A 角色</span><span>你是<span class="hl">作家洪震宇</span>，</span></div>
+      <div class="exline"><span class="lbl t">T 目標</span><span>我要推廣<span class="hl">苗栗竹南鎮</span>的宜居，</span></div>
+      <div class="exline"><span class="lbl m">M 方法</span><span>分析<span class="hl">撰文主軸</span>、<span class="hl">亮眼大綱</span>、<span class="hl">相關佐證</span>。</span></div>
+      <p class="book">洪震宇著有《風土經濟學》《樂活國民曆》，指定一位寫地方的作家，AI 就知道要用什麼眼光看竹南。</p>
+      <div class="row"><button class="btn small" data-copy-ex="0">複製這段指令</button></div>
+    </div>
+    <div class="card ex">
+      <h3>客家特色飲食宣傳文</h3>
+      <div class="exline"><span class="lbl a">A 角色</span><span>你是<span class="hl">20 年經驗部落客行銷專家</span>，</span></div>
+      <div class="exline"><span class="lbl t">T 目標</span><span>我要撰寫<span class="hl">客家特色飲食</span>的宣傳文，</span></div>
+      <div class="exline"><span class="lbl m">M 方法</span><span>依據「<span class="hl">人文關懷</span>」精神，分為三段：<span class="hl">餐飲亮點</span>、體驗的<span class="hl">價值</span>、如何<span class="hl">進一步了解</span>。</span></div>
+      <p class="book">M 方法把文章切成三段，AI 交出來的就是能直接修改的段落，不是一篇散文。</p>
+      <div class="row"><button class="btn small" data-copy-ex="1">複製這段指令</button></div>
+    </div>
+  </div>
+
+  <div class="vs">
+    <div class="card">
+      <h3><span class="badge bad">無效指令</span>做一張海報</h3>
+      <div class="bubble">幫我做一張草莓季海報</div>
+      <div class="aiout">AI 只能猜：給誰看？什麼風格？要寫哪些字？直的橫的？<br><span class="note">結果常常是外國農場、英文標題、跟苗栗無關的圖。</span></div>
+    </div>
+    <div class="card">
+      <h3><span class="badge ok">有效指令</span>用 ATM 說清楚</h3>
+      <div class="bubble">你是在地活動海報設計師，我要為大湖草莓季做一張給親子家庭看的活動海報，用日系插畫風、草莓紅白配色、2:3 直式，主標「大湖草莓季｜甜蜜開園」。</div>
+      <div class="aiout">AI 知道<b>誰來設計</b>、<b>做給誰看</b>、<b>長什麼樣子</b>，第一張就接近能用。</div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" data-go="image">到製圖拼裝台自己組一張 →</button></div>
+    </div>
+  </div>
+
+  <h2 class="sub">你的產業怎麼用？</h2>
+  <p class="note">同一個 ATM，換成你每天的工作情境。</p>
+  <div class="inds" id="inds">
+    <div class="indr h"><span>產業</span><span>製圖（ChatGPT）</span><span>Notebook 簡報</span></div>
+  </div>
+</section>
+
+<section data-v="image" hidden>
+  <div class="vh">
+    <h2><span class="no">02</span>製圖指令拼裝台</h2>
+    <p>每一列是一組詞庫卡。點卡片自己選，或按該列的「抽」讓它隨機，想整組重來就按「全部轉蛋」。右邊的指令會即時組好，複製貼到 ChatGPT 就能出圖。</p>
+  </div>
+  <div class="builder">
+    <div class="groups" id="b-img"></div>
+    <aside class="out" id="out-img">
+      <div class="spin"><button class="btn primary" type="button" data-spinall="img">🎲 全部轉蛋</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT ↗</a></div>
+      <div class="out-card">
+        <div class="out-head">
+          <div class="tabs" role="tablist" id="imgTabs">
+            <button role="tab" data-it="full" aria-selected="true">ATM 完整指令</button>
+            <button role="tab" data-it="short" aria-selected="false">一句話短指令</button>
+            <button role="tab" data-it="fix" aria-selected="false">出圖後追問</button>
+          </div>
+        </div>
+        <div class="out-body"><div class="prompt" id="p-img" aria-live="polite"></div></div>
+        <div class="out-foot" id="imgFoot"><button class="btn primary" type="button" data-copy="img">複製指令</button><span class="note" style="align-self:center">貼到 ChatGPT 對話框，按送出就會開始畫。</span></div>
+      </div>
+      <div class="mock-wrap" id="mockWrap"></div>
+    </aside>
+  </div>
+</section>
+
+<section data-v="slides" hidden>
+  <div class="vh">
+    <h2><span class="no">03</span>Notebook 簡報指令</h2>
+    <p>Gemini Notebook（NotebookLM）會把你的資料做成簡報。關鍵不在最後那一句指令，而在前面先把資料餵對、把重點問清楚。</p>
+  </div>
+  <div class="flow">
+    <div class="card mist"><span class="k">STEP A</span><h3>提供重要參考</h3><p>上傳檔案、貼網址、探索來源。資料越完整，AI 越不會亂編。</p></div>
+    <div class="card mist"><span class="k">STEP B</span><h3>問答強化核心</h3><p>三個問答把重點問出來，存成記事，再轉回來源。</p></div>
+    <div class="card mist"><span class="k">STEP C</span><h3>輸出質感簡報</h3><p>工作室選「簡報」，貼上 30 字以內的風格指令，按生成。</p></div>
+  </div>
+  <details class="how" id="how">
+    <summary>三問答法操作步驟（範例：大湖草莓季活動成果報告）</summary>
+    <div class="how-body">
+      <div class="st"><span class="n">1</span><div><h4>建筆記本</h4><p>進入 Gemini Notebook，按 <b>＋建立新的筆記本</b>。一本只放一個報告主題。</p><div class="eg">筆記本命名「<b>大湖草莓季｜活動成果報告</b>」</div></div></div>
+      <div class="st"><span class="n">2</span><div><h4>匯入參考</h4><p>本地檔案、雲端硬碟、網址、YouTube、貼上文字都可以；右上角「探索來源」可以直接上網找。</p><div class="eg">活動企劃書（PDF）、報名與遊客問卷（雲端試算表）、媒體報導（網址）、現場照片說明（貼上文字）</div></div></div>
+      <div class="st"><span class="n">3</span><div><h4>篩選匯入</h4><p>探索到的來源不要全收，只勾和主題直接相關的。</p><div class="eg">探索到 10 筆，只匯入 3 筆：<b>苗栗觀光統計</b>、<b>草莓季新聞稿</b>、<b>鄰近景點介紹</b></div></div></div>
+      <div class="st"><span class="n">4</span><div><h4>問答整理</h4><p>在中間對話區問至少 3 題，每題回答下方按 <b>📌 儲存至記事</b>。題目會跟著下面選的報告對象與內容重點一起變：</p><div class="qs" id="qs"></div></div></div>
+      <div class="st"><span class="n">5</span><div><h4>轉回來源</h4><p>右下方記事點 ⋮ 選「將所有記事轉換為來源」，再到來源清單「取消全選」，只勾「所有記事」＋需要的重點來源。</p></div></div>
+      <div class="st"><span class="n">6</span><div><h4>貼上指令生成</h4><p>工作室 → 簡報 ✏️ → 貼上下面組好的指令 → 生成。</p></div></div>
+    </div>
+  </details>
+
+  <div class="presets" id="presets"></div>
+  <div class="builder">
+    <div class="groups" id="b-nb"></div>
+    <aside class="out" id="out-nb">
+      <div class="spin"><button class="btn primary" type="button" data-spinall="nb">🎲 全部轉蛋</button><a class="btn" href="https://notebook.google.com/" target="_blank" rel="noopener">開啟 Gemini Notebook ↗</a></div>
+      <div class="out-card">
+        <div class="out-head">
+          <div class="tabs" role="tablist">
+            <button role="tab" data-nt="short" aria-selected="true">精簡指令（≤30 字）</button>
+            <button role="tab" data-nt="long" aria-selected="false">詳細版</button>
+          </div>
+        </div>
+        <div class="out-body"><div class="prompt" id="p-nb" aria-live="polite"></div></div>
+        <div class="meter" id="meter"><div class="bar"><i></i></div><div class="txt"></div></div>
+        <div class="out-foot"><button class="btn primary" type="button" data-copy="nb">複製指令</button><span class="note" style="align-self:center">工作室 → 簡報 ✏️ → 貼上 → 生成</span></div>
+      </div>
+      <div class="card mist"><p class="note"><b style="color:var(--purple)">為什麼這裡沒有 A 角色？</b>Notebook 的角色就是「讀完你資料的簡報設計師」。真正的 A 是你餵進去的來源，所以指令只要講清楚 T（給誰看）和 M（長什麼樣、怎麼說服人）。</p></div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<div class="dock" id="dock" hidden>
+  <button class="btn primary" type="button" id="dSpin">🎲 全部轉蛋</button>
+  <button class="btn" type="button" id="dSee">看指令</button>
+  <button class="btn" type="button" id="dCopy">複製</button>
+</div>
+
+<footer><div class="wrap pad"><span><b>AI效能實驗室</b>　著作權© 2026 AI效能實驗室 許秉軒 版權所有</span><span>範例店家、活動與文字皆為教學示意，使用前請自行查證。</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('ml-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ml-'+k,JSON.stringify(v))}catch(e){}}};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+function copyText(txt,msg){
+  const done=()=>toast(msg||'已複製');
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('請長按指令文字手動複製')}ta.remove()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,fb);else fb();
+}
+/* «變數» → 高亮 */
+const hv=t=>esc(t).replace(/«(.*?)»/g,'<span class="v">$1</span>');
+const plain=t=>t.replace(/[«»]/g,'');
+
+/* ================= 產業與苗栗題材 ================= */
+const INDS=[
+ {id:'svc',icon:'🛎️',name:'服務業',img:'竹南親子餐廳秋季新菜單 IG 貼文',nb:'門市月營運報告給主管',topics:[
+   {id:'kids',name:'竹南親子餐廳新菜單',t:'親子餐廳｜秋季新菜單',s:'週末全家一起來'},
+   {id:'salon',name:'頭份髮廊週年慶',t:'頭份質感髮廊｜週年慶',s:'剪燙染優惠活動開跑'},
+   {id:'gym',name:'苗栗市健身工作室招生',t:'下班後的 30 分鐘',s:'體驗課開放預約'},
+   {id:'care',name:'社區長照據點活動',t:'長輩樂活日｜一起動一動',s:'歡迎鄰里長輩參加'}]},
+ {id:'tech',icon:'🔬',name:'科技半導體',img:'竹南科學園區徵才圖卡',nb:'良率改善專案報告給主管',topics:[
+   {id:'hire',name:'竹南科學園區徵才',t:'竹南園區｜工程師招募中',s:'和我們一起打造關鍵晶片'},
+   {id:'onboard',name:'新進人員訓練手冊封面',t:'新人訓練｜第一週上手指南',s:'製程・安全・系統一次搞懂'},
+   {id:'clean',name:'無塵室安全宣導',t:'無塵室安全｜5 個必守規則',s:'保護自己，也保護產品'},
+   {id:'forum',name:'年度技術分享會',t:'年度技術分享會',s:'跨部門經驗交流'}]},
+ {id:'mfg',icon:'🏭',name:'製造業',img:'三義木作家具新品主視覺',nb:'新產品提案給企業客戶',topics:[
+   {id:'wood',name:'三義木作家具新品',t:'三義木作｜新品上市',s:'職人手感，日常好用'},
+   {id:'pottery',name:'苗栗窯燒陶瓷器皿',t:'苗栗窯燒｜日常好器',s:'在地陶土，一窯一器'},
+   {id:'safety',name:'頭份工業區工安宣導',t:'零事故，從我做起',s:'上工前 3 分鐘安全檢查'},
+   {id:'expo',name:'外銷展覽型錄封面',t:'Made in Miaoli',s:'2027 產品型錄'}]},
+ {id:'tour',icon:'🍓',name:'旅遊業',img:'大湖草莓季活動海報',nb:'草莓季行程推廣給遊客',topics:[
+   {id:'berry',name:'大湖草莓季',t:'大湖草莓季｜甜蜜開園',s:'親子採果一日遊'},
+   {id:'nanzhuang',name:'南庄老街一日遊',t:'南庄慢遊｜老街一日行程',s:'桂花巷・客家小吃・山城風景'},
+   {id:'rail',name:'三義舊山線（勝興車站・龍騰斷橋）',t:'舊山線慢旅｜勝興・龍騰',s:'走進鐵道記憶'},
+   {id:'dragon',name:'苗栗火旁龍元宵活動',t:'苗栗火旁龍｜元宵最熱鬧',s:'一年一次的客家年俗'},
+   {id:'tongxiao',name:'通霄海線小旅行',t:'通霄海線｜夕陽小旅行',s:'看海、吹風、慢慢走'}]},
+ {id:'local',icon:'🍵',name:'地方商家',img:'客家擂茶體驗 LINE 圖文訊息',nb:'擂茶體驗介紹給遊客',topics:[
+   {id:'leicha',name:'客家擂茶體驗',t:'親手擂一碗茶',s:'客家擂茶 DIY 體驗'},
+   {id:'banTiao',name:'客家粄條老店',t:'一碗粄條，在地好味道',s:'早上 7 點開賣'},
+   {id:'jujube',name:'公館紅棗伴手禮',t:'公館紅棗｜秋收限定',s:'送禮自用都安心'},
+   {id:'rush',name:'苑裡藺草編織',t:'苑裡藺草｜手編好物',s:'帽子・提袋・杯墊'},
+   {id:'fruit',name:'卓蘭鮮果禮盒',t:'卓蘭鮮果禮盒',s:'產地直送'}]}
+];
+
+/* ================= 製圖詞庫 ================= */
+const IMG_SLOTS={
+ role:{label:'角色',hint:'請 AI 扮演哪種設計高手',items:[
+   {id:'poster',name:'活動海報設計師',d:'10 年活動海報經驗，擅長把資訊排得一眼看懂'},
+   {id:'brand',name:'品牌視覺總監',d:'擅長建立一致的品牌色彩與風格，讓人一眼認出'},
+   {id:'photo',name:'商業攝影師',d:'擅長產品與人物情境攝影，善用自然光'},
+   {id:'illus',name:'繪本插畫家',d:'擅長溫暖手繪、有故事感的畫面'},
+   {id:'info',name:'資訊圖表設計師',d:'擅長把流程、數據轉成清楚的圖示與圖表'},
+   {id:'social',name:'社群小編',d:'懂手機滑動的節奏，第一眼就要抓住目光'},
+   {id:'curator',name:'在地文化策展人',d:'熟悉苗栗客家文化，能把在地元素自然放進畫面'},
+   {id:'employer',name:'雇主品牌設計師',d:'擅長徵才與企業形象視覺，讓公司看起來可信又有溫度'}],own:'例如：日本旅遊雜誌美術編輯'},
+ ind:{label:'產業',hint:'你在哪個行業',items:INDS.map(i=>({id:i.id,name:i.icon+' '+i.name}))},
+ topic:{label:'苗栗題材',hint:'這張圖要宣傳什麼',dyn:1,own:'例如：後龍西瓜節'},
+ use:{label:'圖像用途與尺寸',hint:'放在哪裡',items:[
+   {id:'post',name:'IG／FB 貼文',r:'1:1 方形',lay:'主標大字放上方，主視覺占畫面三分之二，四周保留乾淨留白',sh:'sq'},
+   {id:'poster',name:'活動海報',r:'2:3 直式',lay:'上方主標、中間主視覺、下方留一塊放活動日期與地點的資訊區',sh:'tall'},
+   {id:'story',name:'限時動態',r:'9:16 直式',lay:'主標放在畫面上方三分之一，下方留「點連結報名」的行動區，避開上下 10% 的介面遮擋區',sh:'story'},
+   {id:'line',name:'LINE 官方圖文訊息',r:'1:1 方形',lay:'畫面簡單、主標字放大，手機聊天室縮圖也看得清楚',sh:'sq'},
+   {id:'slide',name:'簡報插圖',r:'16:9 橫式',lay:'主視覺放右側，左側留大片乾淨留白給簡報文字',sh:'wide'},
+   {id:'info',name:'資訊圖表',r:'3:4 直式',lay:'由上而下分 3 到 5 個區塊，每區一個圖示加一句短文字',sh:'tall'},
+   {id:'banner',name:'官網／商品主視覺',r:'3:2 橫式',lay:'主視覺置中偏右，左側放主標與副標',sh:'wide'},
+   {id:'job',name:'徵才／公告圖卡',r:'4:5 直式',lay:'上方大標題、中間人物或場景、下方 3 個重點條列',sh:'tall'}]},
+ aud:{label:'看圖的人',hint:'做給誰看',items:[
+   {id:'local',name:'在地居民',d:'住在附近，重視實惠與人情味'},
+   {id:'family',name:'親子家庭',d:'週末找能帶小孩一起去的地方'},
+   {id:'tourist',name:'外地遊客',d:'第一次來苗栗，想拍照打卡'},
+   {id:'techw',name:'園區上班族',d:'時間零碎，習慣快速掃過資訊'},
+   {id:'newbie',name:'求職新鮮人',d:'在意成長、福利與工作環境'},
+   {id:'client',name:'企業客戶／採購',d:'重視品質、規格與可信度'},
+   {id:'senior',name:'銀髮長輩',d:'字要大、畫面要親切'},
+   {id:'staff',name:'公司同仁',d:'需要清楚好記的規則與重點'}],own:'例如：外籍移工朋友'},
+ style:{label:'畫面風格',hint:'整體看起來像什麼',items:[
+   {id:'photo',name:'寫實攝影',L:'寫實商業攝影，自然光、景深柔和，人物為台灣人、表情自然'},
+   {id:'jp',name:'日系插畫',L:'日系清新插畫，線條柔和、色彩明亮'},
+   {id:'flat',name:'扁平向量',L:'扁平化向量插畫，簡潔圖形與圖示'},
+   {id:'water',name:'水彩手繪',L:'水彩手繪質感，溫暖、有手作感'},
+   {id:'clay',name:'3D 黏土公仔',L:'3D 黏土公仔風，造型圓潤可愛'},
+   {id:'hakka',name:'客家花布風',L:'以客家花布（大紅、桃紅、綠葉牡丹花紋）做裝飾的熱鬧喜氣風格'},
+   {id:'retro',name:'復古懷舊',L:'台灣復古懷舊海報風，帶紙張顆粒質感'},
+   {id:'biz',name:'極簡商務',L:'極簡商務風，大量留白、俐落線條'}],own:'例如：剪紙風'},
+ color:{label:'配色',hint:'主色調',items:[
+   {id:'berry',name:'草莓紅白',c:['#D7263D','#FFFFFF','#3E8E41']},
+   {id:'mount',name:'山城綠意',c:['#2F6B4F','#A7C957','#F2F0E6']},
+   {id:'hakka',name:'客家花布',c:['#C8102E','#E85A9B','#1E7B4C']},
+   {id:'tech',name:'科技藍',c:['#0B3D91','#00A6D6','#F4F7FB']},
+   {id:'wood',name:'木質大地',c:['#8B5E3C','#D9B99B','#F5EFE6']},
+   {id:'sunset',name:'海線夕陽',c:['#F28C28','#FFD166','#2B4C7E']},
+   {id:'tea',name:'擂茶抹綠',c:['#6B8E23','#E9E4C9','#4A3B2A']},
+   {id:'mono',name:'黑白金',c:['#1A1A1A','#FFFFFF','#C9A55C']}],own:'例如：公司 Logo 的深綠＋米白'},
+ elems:{label:'畫面元素',hint:'最多 3 張',multi:3,opt:1,items:[
+   {id:'mtn',name:'苗栗山景'},{id:'tung',name:'油桐花'},{id:'flower',name:'客家花布紋'},
+   {id:'straw',name:'草莓'},{id:'rail',name:'鐵道與老火車'},{id:'people',name:'人物使用情境'},
+   {id:'product',name:'產品特寫'},{id:'icon',name:'簡單圖示'},{id:'sea',name:'海線夕陽'},{id:'lantern',name:'燈籠與年節裝飾'}]}
+};
+const IMG_GROUPS=[
+ {g:'a',tag:'A',name:'角色',sub:'請 AI 扮演誰',keys:['role']},
+ {g:'t',tag:'T',name:'目標',sub:'做什麼、給誰看、放哪裡',keys:['ind','topic','use','aud']},
+ {g:'m',tag:'M',name:'方法',sub:'風格、配色、元素、圖上文字',keys:['style','color','elems'],extra:'txt'}
+];
+const IMG_DEF={role:'poster',ind:'tour',topic:'berry',use:'poster',aud:'family',style:'jp',color:'berry',elems:['straw','mtn'],title:'大湖草莓季｜甜蜜開園',subt:'親子採果一日遊',own:{},edited:false};
+let SI=Object.assign({},IMG_DEF,store.get('img',{}));SI.own=Object.assign({},SI.own||{});
+if(!Array.isArray(SI.elems))SI.elems=[];
+
+const indOf=id=>INDS.find(i=>i.id===id)||INDS[0];
+function imgItems(k){return k==='topic'?indOf(SI.ind).topics:IMG_SLOTS[k].items}
+
+/* ================= Notebook 詞庫 ================= */
+const NB_SLOTS={
+ aud:{label:'報告對象',hint:'誰坐在台下？',items:[
+   {id:'boss',name:'主管長官',s:'主管',L:'部門主管與長官，時間有限，要先看結論與效益'},
+   {id:'client',name:'企業客戶',s:'企業客戶',L:'企業客戶與採購，重視規格、品質與交期'},
+   {id:'newbie',name:'新進同仁',s:'新進同仁',L:'剛到職的新進同仁，需要一步一步、好懂好記'},
+   {id:'floor',name:'現場同仁',s:'現場同仁',L:'產線或門市現場同仁，字少圖多、重點清楚'},
+   {id:'cross',name:'跨部門同事',s:'跨部門同事',L:'其他部門的同事，不熟專業術語'},
+   {id:'judge',name:'計畫評審',s:'評審',L:'政府補助或競賽評審，重視可行性與在地效益'},
+   {id:'tourist',name:'遊客消費者',s:'遊客',L:'外地遊客與消費者，在意好玩、好吃、怎麼去'},
+   {id:'partner',name:'合作夥伴',s:'合作夥伴',L:'合作店家或協力廠商，關心分工與共同利益'},
+   {id:'folks',name:'在地鄉親',s:'在地鄉親',L:'在地居民與長輩，喜歡親切白話'}],own:'例如：鄉公所課長'},
+ sty:{label:'風格',hint:'整體設計調性',items:[
+   {id:'biz',name:'商務簡約',s:'商務簡約',L:'商務簡約'},
+   {id:'consult',name:'顧問報告',s:'顧問報告',L:'顧問報告（每頁結論標題＋圖表）'},
+   {id:'dash',name:'數據儀表板',s:'數據儀表板',L:'數據儀表板'},
+   {id:'flat',name:'扁平資訊圖',s:'扁平資訊圖',L:'扁平化資訊圖表'},
+   {id:'tech',name:'科技未來',s:'科技未來',L:'科技未來感'},
+   {id:'mini',name:'極簡留白',s:'極簡留白',L:'極簡大量留白'},
+   {id:'mag',name:'雜誌編輯',s:'雜誌編輯',L:'雜誌編輯排版'},
+   {id:'warm',name:'溫暖手作',s:'溫暖手作',L:'溫暖手作感'}],own:'例如：客家花布'},
+ col:{label:'顏色',hint:'主色調',items:[
+   {id:'navy',name:'深藍金',s:'深藍金',L:'深藍搭配金色',c:['#1f3a5f','#c9a55c','#f5f1e8']},
+   {id:'mount',name:'山城綠',s:'山城綠',L:'山城綠搭配米白',c:['#2F6B4F','#A7C957','#F2F0E6']},
+   {id:'berry',name:'草莓紅白',s:'草莓紅白',L:'草莓紅搭配白與葉綠',c:['#D7263D','#FFFFFF','#3E8E41']},
+   {id:'tech',name:'科技藍',s:'科技藍',L:'科技藍搭配亮青',c:['#0B3D91','#00A6D6','#F4F7FB']},
+   {id:'earth',name:'大地綠棕',s:'大地綠棕',L:'森林大地色（綠、棕）',c:['#4f6b45','#8b6a4a','#ede6d6']},
+   {id:'moran',name:'莫蘭迪',s:'莫蘭迪',L:'低彩度莫蘭迪色',c:['#9aa5a0','#c8b6a6','#e8e2d9']},
+   {id:'orange',name:'活力橘黃',s:'活力橘黃',L:'活力橘黃',c:['#f28c28','#ffd23f','#fff8ec']},
+   {id:'bw',name:'黑白高對比',s:'黑白高對比',L:'黑白高對比，點綴單一強調色',c:['#111111','#ffffff','#e63946']}],own:'例如：公司藍＋白'},
+ foc:{label:'內容重點',hint:'這份簡報怎麼說服人',items:[
+   {id:'data',name:'數據佐證',s:'用數據佐證',L:'每個論點都用數據佐證，並標出來源'},
+   {id:'story',name:'案例故事',s:'說案例故事',L:'用真實案例說故事，帶出觀點'},
+   {id:'analog',name:'生活化類比',s:'生活化類比',L:'用生活化類比，把專業內容轉成白話'},
+   {id:'prob',name:'痛點→解方',s:'先痛點後解方',L:'先點出痛點，再提出解決方案'},
+   {id:'compare',name:'比較分析',s:'比較優劣',L:'用比較表呈現各方案優劣'},
+   {id:'concl',name:'結論先行',s:'結論先行',L:'每頁標題就是結論，先講結論再說明'},
+   {id:'step',name:'步驟流程',s:'用步驟圖說明',L:'用步驟流程圖一步一步說明'},
+   {id:'action',name:'行動建議',s:'結尾給行動建議',L:'結尾給出具體可執行的行動建議'}],own:'例如：強調在地效益'},
+ img:{label:'圖像',hint:'選填',opt:1,items:[
+   {id:'icon',name:'扁平小圖示',s:'配扁平圖示',L:'圖像使用風格清新的扁平小圖示'},
+   {id:'photo',name:'寫實照片',s:'配寫實照片',L:'圖像使用寫實照片'},
+   {id:'chart',name:'圖表為主',s:'多用圖表',L:'以圖表與數字為主要視覺'},
+   {id:'hand',name:'手繪插圖',s:'配手繪插圖',L:'圖像使用手繪插圖'},
+   {id:'3d',name:'3D 立體',s:'配3D圖示',L:'圖像使用 3D 立體圖示'}]}
+};
+const NB_GROUPS=[
+ {g:'t',tag:'T',name:'目標',sub:'這份簡報給誰看',keys:['aud']},
+ {g:'m',tag:'M',name:'方法',sub:'長什麼樣、怎麼說服人',keys:['sty','col','foc','img']}
+];
+const PRESETS=[
+ {g:'svc',l:'門市月報給主管',v:{aud:'boss',sty:'dash',col:'navy',foc:'concl',img:''}},
+ {g:'svc',l:'顧客滿意度調查',v:{aud:'boss',sty:'flat',col:'orange',foc:'data',img:''}},
+ {g:'tech',l:'新人製程安全訓練',v:{aud:'newbie',sty:'flat',col:'tech',foc:'step',img:''}},
+ {g:'tech',l:'良率改善專案報告',v:{aud:'boss',sty:'consult',col:'tech',foc:'prob',img:''}},
+ {g:'mfg',l:'新產品提案給客戶',v:{aud:'client',sty:'biz',col:'navy',foc:'compare',img:''}},
+ {g:'mfg',l:'工安宣導給現場',v:{aud:'floor',sty:'flat',col:'orange',foc:'action',img:''}},
+ {g:'tour',l:'草莓季行程推廣',v:{aud:'tourist',sty:'mag',col:'berry',foc:'story',img:'photo'}},
+ {g:'tour',l:'觀光補助計畫申請',v:{aud:'judge',sty:'consult',col:'mount',foc:'data',img:''}},
+ {g:'local',l:'擂茶體驗介紹',v:{aud:'tourist',sty:'warm',col:'earth',foc:'story',img:'hand'}},
+ {g:'local',l:'年度成果給合作夥伴',v:{aud:'partner',sty:'dash',col:'mount',foc:'action',img:''}}
+];
+const NB_DEF={aud:'boss',sty:'dash',col:'navy',foc:'concl',img:'',own:{}};
+let SN=Object.assign({},NB_DEF,store.get('nb',{}));SN.own=Object.assign({},SN.own||{});
+let nbMode=store.get('nbmode','short')==='long'?'long':'short';
+let imgTab='full';
+
+/* ================= 通用拼裝台 ================= */
+const B={
+ img:{S:()=>SI,slots:IMG_SLOTS,groups:IMG_GROUPS,items:imgItems,save:()=>store.set('img',SI),after:renderImg},
+ nb:{S:()=>SN,slots:NB_SLOTS,groups:NB_GROUPS,items:k=>NB_SLOTS[k].items,save:()=>store.set('nb',SN),after:renderNb}
+};
+function isSel(S,k,id){const v=S[k];return Array.isArray(v)?v.includes(id):v===id}
+function slotHTML(b,k){
+  const cfg=B[b],s=cfg.slots[k],S=cfg.S(),its=cfg.items(k);
+  const chips=its.map(it=>{
+    const sw=it.c?`<span class="sw2">${it.c.map(c=>`<em style="background:${c}"></em>`).join('')}</span>`:'';
+    const sub=it.d&&(k==='role'||k==='aud')?`<small>${esc(it.d)}</small>`:'';
+    return `<button type="button" class="chip" data-b="${b}" data-k="${k}" data-id="${esc(it.id)}" aria-pressed="${isSel(S,k,it.id)}">${sw}<span>${esc(it.name)}${sub}</span></button>`;
+  }).join('');
+  const none=s.opt&&!s.multi?`<button type="button" class="chip none" data-b="${b}" data-k="${k}" data-id="" aria-pressed="${S[k]===''}">不指定</button>`:'';
+  const own=s.own?`<button type="button" class="chip own" data-b="${b}" data-k="${k}" data-id="own" aria-pressed="${S[k]==='own'}">✎ 自己填</button>`:'';
+  const ownIn=s.own?`<input class="ownin${S[k]==='own'?' on':''}" data-b="${b}" data-own="${k}" maxlength="24" value="${esc(S.own[k]||'')}" placeholder="${esc(s.own)}" aria-label="${s.label}自己填">`:'';
+  const note=k==='elems'?`<p class="slot-note">再點一次可取消；選第 4 張會換掉最早選的那張。</p>`:'';
+  return `<div class="slot" data-slot="${b}-${k}"><div class="slot-h"><h4>${s.label}<em>${s.hint}</em></h4><button type="button" class="btn small" data-b="${b}" data-spin="${k}">🎲 抽</button></div><div class="chips">${chips}${none}${own}</div>${ownIn}${note}</div>`;
+}
+function renderBuilder(b){
+  const cfg=B[b];
+  $('#b-'+b).innerHTML=cfg.groups.map(G=>`<section class="group g-${G.g}"><div class="group-h"><span class="tag">${G.tag}</span><h3>${G.name}</h3><small>${G.sub}</small></div>${G.keys.map(k=>slotHTML(b,k)).join('')}${G.extra==='txt'?txtHTML():''}</section>`).join('');
+}
+function txtHTML(){
+  return `<div class="slot"><div class="slot-h"><h4>圖上文字<em>AI 會照字放進圖裡，越短越不會錯字</em></h4></div>
+  <div class="txtf"><label>主標（建議 12 字內）<input id="tTitle" maxlength="24" value="${esc(SI.title)}"></label><label>副標／資訊（選填）<input id="tSub" maxlength="30" value="${esc(SI.subt)}"></label></div></div>`;
+}
+function refreshSlot(b,k){
+  const el=document.querySelector(`[data-slot="${b}-${k}"]`);if(!el)return;
+  const S=B[b].S();
+  el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.id===''?S[k]==='':isSel(S,k,c.dataset.id))));
+  const oi=el.querySelector('.ownin');if(oi)oi.classList.toggle('on',S[k]==='own');
+}
+function topicDefaults(){
+  if(SI.edited)return;
+  const t=indOf(SI.ind).topics.find(x=>x.id===SI.topic);
+  if(t){SI.title=t.t;SI.subt=t.s;const a=$('#tTitle'),c=$('#tSub');if(a){a.value=t.t;c.value=t.s}}
+}
+function setVal(b,k,id,quiet){
+  const cfg=B[b],S=cfg.S(),s=cfg.slots[k];
+  if(s.multi){
+    const a=S[k].slice();const i=a.indexOf(id);
+    if(i>=0)a.splice(i,1);else{a.push(id);if(a.length>s.multi)a.shift()}
+    S[k]=a;
+  }else S[k]=id;
+  if(b==='img'&&k==='ind'){
+    const ts=indOf(SI.ind).topics;if(SI.topic!=='own'||quiet)SI.topic=ts[0].id;
+    const box=document.querySelector('[data-slot="img-topic"]');
+    if(box)box.outerHTML=slotHTML('img','topic');
+    topicDefaults();
+  }
+  if(b==='img'&&k==='topic')topicDefaults();
+  refreshSlot(b,k);
+  if(b==='nb')markPresets();
+  if(!quiet){cfg.save();cfg.after()}
+}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function spinVal(b,k){
+  const cfg=B[b],S=cfg.S(),s=cfg.slots[k],its=cfg.items(k).map(i=>i.id);
+  if(s.multi){const n=1+Math.floor(Math.random()*s.multi);const pool=its.slice().sort(()=>Math.random()-.5);S[k]=pool.slice(0,n);if(b==='img')refreshSlot(b,k);return}
+  let pool=its.filter(x=>x!==S[k]);if(!pool.length)pool=its;
+  setVal(b,k,rnd(pool),true);
+}
+function spin(b,keys){
+  const cfg=B[b];
+  if(b==='img')SI.edited=false;
+  const ticks=reduce?1:6;let n=0;
+  const step=()=>{
+    keys.forEach(k=>{spinVal(b,k);if(B[b].slots[k].multi)refreshSlot(b,k);
+      const el=document.querySelector(`[data-slot="${b}-${k}"]`);
+      if(el&&!reduce)el.querySelectorAll('.chip[aria-pressed="true"]').forEach(c=>{c.classList.remove('roll');void c.offsetWidth;c.classList.add('roll')});
+    });
+    if(++n<ticks)setTimeout(step,70);else{cfg.save();cfg.after();const p=$('#p-'+b);p.classList.remove('flash');void p.offsetWidth;if(!reduce)p.classList.add('flash')}
+  };step();
+}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip[data-b]');
+  if(c){const b=c.dataset.b,k=c.dataset.k,id=c.dataset.id;
+    if(b==='img'&&k==='topic')SI.edited=false;
+    setVal(b,k,id);
+    if(id==='own'){const oi=document.querySelector(`[data-own="${k}"][data-b="${b}"]`);if(oi)oi.focus()}
+    return}
+  const sp=e.target.closest('[data-spin]');if(sp){spin(sp.dataset.b,[sp.dataset.spin]);return}
+  const sa=e.target.closest('[data-spinall]');if(sa){const b=sa.dataset.spinall;spin(b,Object.keys(B[b].slots).filter(k=>!(b==='img'&&k==='ind')));toast('🎲 整組重抽！');return}
+  const cp=e.target.closest('[data-copy]');if(cp){copyNow(cp.dataset.copy);return}
+  const go=e.target.closest('[data-go]');if(go){show(go.dataset.go,true);return}
+  const ex=e.target.closest('[data-copy-ex]');if(ex){copyText(EXS[+ex.dataset.copyEx],'已複製範例指令');return}
+  const it=e.target.closest('[data-it]');if(it){imgTab=it.dataset.it;renderImg();return}
+  const nt=e.target.closest('[data-nt]');if(nt){nbMode=nt.dataset.nt;store.set('nbmode',nbMode);renderNb();return}
+  const pr=e.target.closest('[data-p]');if(pr){const v=PRESETS[+pr.dataset.p].v;Object.assign(SN,v);Object.keys(NB_SLOTS).forEach(k=>refreshSlot('nb',k));markPresets();B.nb.save();renderNb();toast('已套用：'+PRESETS[+pr.dataset.p].l);return}
+  const fx=e.target.closest('[data-fx]');if(fx){copyText(fixList()[+fx.dataset.fx],'已複製追問');return}
+  const q=e.target.closest('[data-q]');if(q){copyText(qList()[+q.dataset.q],'已複製第 '+(+q.dataset.q+1)+' 題');return}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.own){const b=t.dataset.b,S=B[b].S();S.own[t.dataset.own]=t.value;if(S[t.dataset.own]!=='own'){S[t.dataset.own]='own';refreshSlot(b,t.dataset.own)}B[b].save();B[b].after();if(b==='nb')markPresets();return}
+  if(t.id==='tTitle'||t.id==='tSub'){SI.title=$('#tTitle').value;SI.subt=$('#tSub').value;SI.edited=true;B.img.save();renderImg()}
+});
+
+/* ================= 製圖輸出 ================= */
+function pickI(k){
+  const S=SI;
+  if(S[k]==='own'){const t=(S.own[k]||'').trim();return t?{name:t,own:1}:null}
+  return imgItems(k).find(i=>i.id===S[k])||null;
+}
+function imgLines(){
+  const r=pickI('role'),ind=indOf(SI.ind),tp=pickI('topic'),u=pickI('use'),a=pickI('aud'),st=pickI('style'),co=pickI('color');
+  const el=SI.elems.map(id=>IMG_SLOTS.elems.items.find(i=>i.id===id)).filter(Boolean).map(i=>i.name);
+  const L=[];
+  L.push(['a',`你是一位«${r?r.name:'設計師'}»${r&&r.d?`，${r.d}`:''}。`]);
+  const topic=tp?(tp.own||/^苗栗/.test(tp.name)?tp.name:'苗栗'+tp.name):'苗栗在地主題';
+  L.push(['t',`我要為«${topic}»（«${ind.name}»）製作一張«${u?u.name:'宣傳圖'}»，給«${a?a.name:'一般大眾'}»看${a&&a.d?`（${a.d}）`:''}。`]);
+  const m=[];
+  if(st)m.push(`風格：«${st.L||st.name}»。`);
+  if(co)m.push(`配色：以«${co.name}»為主${co.c?`（${co.c.join('、')}）`:''}。`);
+  if(el.length)m.push(`畫面元素：放入«${el.join('»、«')}»，元素不要太多，主角清楚。`);
+  if(u&&u.r)m.push(`尺寸與版面：«${u.r}»，${u.lay}。`);
+  const tt=SI.title.trim(),sb=SI.subt.trim();
+  if(tt||sb)m.push(`圖上文字只放：${tt?`主標「«${tt}»」`:''}${tt&&sb?'、':''}${sb?`副標「«${sb}»」`:''}。文字使用繁體中文，字要清楚、正確，不要出現其他多餘文字或英文。`);
+  else m.push('畫面不要放任何文字。');
+  m.forEach((x,i)=>L.push([i===0?'m':'',x]));
+  return L;
+}
+function imgShort(){
+  const tp=pickI('topic'),u=pickI('use'),st=pickI('style'),co=pickI('color');
+  const el=SI.elems.map(id=>IMG_SLOTS.elems.items.find(i=>i.id===id)).filter(Boolean).map(i=>i.name);
+  let s=`幫我畫一張«${u?u.r:''}»的«${u?u.name:'宣傳圖'}»，主題«${tp?tp.name:'苗栗'}»，«${st?st.name:''}»風格、«${co?co.name:''}»配色`;
+  if(el.length)s+=`，畫面有«${el.join('、')}»`;
+  if(SI.title.trim())s+=`，主標「«${SI.title.trim()}»」（繁體中文）`;
+  return s+'。';
+}
+function fixList(){
+  const u=pickI('use');const alt=u&&u.id==='story'?'1:1 方形 IG 貼文':'9:16 限時動態';
+  return [
+    `圖上的字有錯，請把主標改成「${SI.title.trim()||'（正確文字）'}」，其他地方都不要動。`,
+    '畫面太擠了，請減少元素、增加留白，讓主標更明顯。',
+    `請把這張圖改成 ${alt} 的尺寸，內容與風格不變，重新安排版面。`,
+    '請用同樣的設定，給我 3 個不同構圖的版本。',
+    '請把人物改成台灣人，表情自然、不要過度完美。',
+    '請把這張圖的風格整理成一段可重複使用的指令，我下次做同系列的圖可以沿用。'
+  ];
+}
+function imgText(){
+  if(imgTab==='short')return plain(imgShort());
+  if(imgTab==='fix')return fixList().join('\n');
+  return imgLines().map(([,x])=>plain(x)).join('\n');
+}
+function renderImg(){
+  $$('#imgTabs [data-it]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.it===imgTab)));
+  const p=$('#p-img');
+  if(imgTab==='full'){
+    const tags={a:'A 角色',t:'T 目標',m:'M 方法'};
+    p.innerHTML=imgLines().map(([g,x])=>(g?`<span class="tag ${g}">${tags[g]}</span>`:'')+hv(x)).join('\n');
+  }else if(imgTab==='short'){
+    p.innerHTML=hv(imgShort())+'\n\n<span class="note">短指令適合快速試圖；想要每次都穩定，用 ATM 完整指令。</span>';
+  }else{
+    p.innerHTML=`<div class="lab">第一張出來後，直接在同一個對話繼續說：</div><ul class="fu">${fixList().map((f,i)=>`<li><span>${esc(f)}</span><button class="btn small" data-fx="${i}">複製</button></li>`).join('')}</ul>`;
+  }
+  $('#imgFoot').hidden=imgTab==='fix';
+  renderMock();
+}
+function renderMock(){
+  const u=pickI('use')||IMG_SLOTS.use.items[0],co=pickI('color'),c=co&&co.c?co.c:['#603e8d','#ffffff','#36c2b4'];
+  const rr={'1:1 方形':[1,1],'2:3 直式':[2,3],'9:16 直式':[9,16],'16:9 橫式':[16,9],'3:4 直式':[3,4],'3:2 橫式':[3,2],'4:5 直式':[4,5]}[u.r]||[1,1];
+  const W=rr[0]>=rr[1]?140:Math.round(140*rr[0]/rr[1]*1.15);
+  const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8&255)*587)+((n&255)*114))/1000};
+  const bg=c[1],fg=lum(bg)>150?c[0]:'#fff',acc=c[2]||c[0];
+  const t=esc(SI.title.trim()||'主標'),s=esc(SI.subt.trim());
+  let inner='';
+  if(u.sh==='wide')inner=`<div class="mt" style="top:28%;right:48%;color:${fg}">${t}</div>${s?`<div class="ms" style="top:62%;right:48%;color:${fg}">${s}</div>`:''}<div class="mv" style="right:6%;top:12%;bottom:12%;width:40%;background:${c[0]};opacity:.85"></div><div class="mv" style="right:12%;top:30%;width:16%;height:30%;border-radius:50%;background:${acc}"></div>`;
+  else inner=`<div class="mt" style="top:7%;color:${fg}">${t}</div>${s?`<div class="ms" style="top:${u.sh==='story'?'17%':'22%'};color:${fg}">${s}</div>`:''}<div class="mv" style="left:12%;right:12%;top:${u.sh==='sq'?'38%':'34%'};bottom:${u.sh==='sq'?'8%':'22%'};background:${c[0]};opacity:.85"></div><div class="mv" style="left:40%;width:20%;aspect-ratio:1;top:${u.sh==='sq'?'52%':'45%'};border-radius:50%;background:${acc}"></div>${u.sh!=='sq'?`<div class="mi" style="bottom:8%;background:${acc}"></div>`:''}`;
+  $('#mockWrap').innerHTML=`<div class="mock" style="width:${W}px;aspect-ratio:${rr[0]}/${rr[1]};background:${bg};${lum(bg)>235?'outline:1px solid #e4dfee;':''}">${inner}</div><div class="mock-cap"><b>${esc(u.name)}｜${esc(u.r)}</b><span>${esc(u.lay)}。</span><span>色塊是版面示意，實際畫面由 ChatGPT 生成。</span></div>`;
+}
+
+/* ================= Notebook 輸出 ================= */
+function pickN(k){if(SN[k]==='own'){const t=(SN.own[k]||'').trim();return t?{s:t,L:t,own:1}:null}return NB_SLOTS[k].items.find(i=>i.id===SN[k])||null}
+function nbShortSeg(){
+  const a=pickN('aud'),s=pickN('sty'),c=pickN('col'),f=pickN('foc'),im=pickN('img');
+  const seg=[];
+  if(a)seg.push([['對象','aud',a.s]]);
+  const look=[];if(s)look.push(['','sty',s.s+(/[風感]$/.test(s.s)?'':'風')]);if(c)look.push(['','col',c.s+(/色$/.test(c.s)&&c.own?'':'配色')]);
+  if(look.length)seg.push(look);
+  if(im)seg.push([['','img',im.s]]);
+  if(f)seg.push([['','foc',f.s]]);
+  return seg;
+}
+const segText=seg=>seg.map(g=>g.map(([p,,v])=>p+v).join('、')).join('，')+(seg.length?'。':'');
+const segHTML=seg=>seg.map(g=>g.map(([p,c,v])=>`<span class="p ${c}">${esc(p+v)}</span>`).join('、')).join('，')+(seg.length?'。':'');
+function nbLong(){
+  const a=pickN('aud'),s=pickN('sty'),c=pickN('col'),f=pickN('foc'),im=pickN('img');
+  const cd=SN.col!=='own'?NB_SLOTS.col.items.find(o=>o.id===SN.col):null;
+  const o=[];
+  if(a)o.push(`對象為${a.L}。`);
+  if(s||c){let t='視覺採用';if(s)t+=s.L+(/[風感）]$/.test(s.L)||/排版$/.test(s.L)?'':'風格');if(s&&c)t+='，';if(c)t+=c.L+(/色/.test(c.L)?'':'配色')+(cd?`（${cd.c.slice(0,2).join('、')}）`:'');o.push(t+'。')}
+  if(im)o.push(im.L+'。');
+  if(f)o.push((f.own?'內容重點：':'')+f.L+'。');
+  o.push('文字使用繁體中文。');
+  return o.join('');
+}
+const clen=t=>[...t.replace(/\s/g,'')].length;
+function nbText(){return nbMode==='short'?segText(nbShortSeg()):nbLong()}
+function renderNb(){
+  $$('[data-nt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.nt===nbMode)));
+  const seg=nbShortSeg(),txt=nbText();
+  $('#p-nb').innerHTML=nbMode==='short'?(segHTML(seg)||'<span class="note">先選報告對象、風格、顏色、內容重點</span>'):esc(txt);
+  const n=clen(txt),i=$('#meter .bar i');let cls,msg;
+  if(nbMode==='long'){cls='ok';msg='詳細版適合想把要求講完整的時候，字數不限。';i.style.width='100%';i.className=''}
+  else{i.style.width=Math.min(100,n/40*100)+'%';
+    if(n<=30){cls='ok';msg='剛好！30 字以內，重點都在。';i.className=''}
+    else if(n<=36){cls='w';msg='略長：把「圖像」改回不指定試試。';i.className='w'}
+    else{cls='x';msg='太長了：自己填的內容再改短一點。';i.className='x'}}
+  $('#meter .txt').innerHTML=`<span class="${cls}"><b>${n}</b> 字${nbMode==='short'?' / 目標 30':''}</span><span class="${cls}">${msg}</span>`;
+  renderQs();
+}
+function qList(){
+  const a=pickN('aud'),f=pickN('foc');const who=a?a.s:'台下聽眾',how=f?f.s.replace(/^用/,''):'數據與案例';
+  return [`這些資料最核心的三個結論是什麼？各用一句話說明。`,`如果報告對象是${who}，他們最在乎哪些問題？請列出並回答。`,`有哪些內容最適合「${how}」？請整理成可以放進簡報的重點。`];
+}
+function renderQs(){$('#qs').innerHTML=qList().map((q,i)=>`<div><span><b>Q${i+1}</b>　${esc(q)}</span><button class="btn small" data-q="${i}">複製</button></div>`).join('')}
+function renderPresets(){
+  $('#presets').innerHTML='<div class="lab" style="margin:0">一鍵情境：依產業挑一個，再自己微調</div>'+INDS.map(ind=>`<div class="pg"><b>${ind.icon} ${ind.name}</b><div class="chips">${PRESETS.map((p,i)=>p.g===ind.id?`<button class="pre" type="button" data-p="${i}" aria-pressed="false">${esc(p.l)}</button>`:'').join('')}</div></div>`).join('');
+  markPresets();
+}
+function markPresets(){$$('#presets [data-p]').forEach(b=>{const v=PRESETS[+b.dataset.p].v;b.setAttribute('aria-pressed',String(Object.keys(v).every(k=>SN[k]===v[k])))})}
+
+function copyNow(b){
+  if(b==='img'){copyText(imgText(),imgTab==='fix'?'已複製全部追問':'已複製，貼到 ChatGPT 吧！')}
+  else copyText(nbText(),'已複製，貼到 Notebook 簡報吧！');
+}
+
+/* ================= 01 範例 ================= */
+const EXS=['你是作家洪震宇，我要推廣苗栗竹南鎮的宜居，分析撰文主軸、亮眼大綱、相關佐證。','你是20年經驗部落客行銷專家，我要撰寫客家特色飲食的宣傳文，依據「人文關懷」精神，分為三段：餐飲亮點、體驗的價值、如何進一步了解。'];
+$('#inds').insertAdjacentHTML('beforeend',INDS.map(i=>`<div class="indr"><h4><i>${i.icon}</i>${i.name}</h4><p><b>製圖</b>${esc(i.img)}</p><p><b>NOTEBOOK 簡報</b>${esc(i.nb)}</p></div>`).join(''));
+
+/* ================= 分頁 ================= */
+let cur='atm';
+function show(v,scroll){
+  if(!['atm','image','slides'].includes(v))v='atm';cur=v;
+  $$('section[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);
+  $$('.nav [data-go]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===v)));
+  $('#dock').hidden=v==='atm';
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  if(scroll)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+const bk=()=>cur==='image'?'img':'nb';
+$('#dSpin').addEventListener('click',()=>{const b=bk();spin(b,Object.keys(B[b].slots).filter(k=>!(b==='img'&&k==='ind')));toast('🎲 整組重抽！')});
+$('#dSee').addEventListener('click',()=>{$('#out-'+bk()).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+$('#dCopy').addEventListener('click',()=>copyNow(bk()));
+
+renderBuilder('img');renderBuilder('nb');renderPresets();renderImg();renderNb();
+show(location.hash.slice(1)||'atm');
+})();
+</script>
+</body>
+</html>
