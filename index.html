@@ -284,6 +284,45 @@ footer b{color:var(--purple);font-family:var(--f-disp)}
 @media (max-width:440px){.chips.big{grid-template-columns:minmax(0,1fr)}}
 .slot-h .btn{flex:none;white-space:nowrap}
 .mock .mv[style*="999px"]{outline:1px solid rgba(0,0,0,.18)}
+
+/* 04 轉職準備 */
+.cr-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.cr-why .k{font-weight:800;color:var(--purple);font-family:var(--f-disp);font-size:16px;display:block;margin-bottom:4px}
+.cr-why p{font-size:14.5px}
+.cr-set{display:grid;gap:10px;margin-bottom:16px}
+.cr-set h3{font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cr-set h3 .n{width:28px;height:28px;border-radius:50%;background:#603e8d;color:#fff;display:grid;place-items:center;font-family:"Nunito",sans-serif;font-weight:800;font-size:14px}
+.cr-set h3 small{font-weight:500;color:var(--muted);font-size:13px}
+.flds3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flds3 label,.crl{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.flds3 input,.crl textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel);font-size:16px;font-weight:400;color:var(--ink);line-height:1.6}
+.crl textarea{resize:vertical}
+.flds3 input:focus,.crl textarea:focus{border-color:var(--purple);outline:none}
+.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.quick span{font-size:12.5px;font-weight:700;color:var(--purple)}
+.chip.q{font-size:13px;padding:3px 11px}
+.crh{font-size:14px;color:var(--purple);margin-top:4px}
+.cr-prog{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:5;background:var(--bg);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-size:13.5px;font-weight:700;color:var(--purple)}
+.cr-prog .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.cr-prog .bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .3s}
+.stages{display:grid;gap:18px;margin-top:6px}
+.stage-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.stage-h .sn{flex:none;width:40px;height:40px;border-radius:12px;background:var(--yellow);color:#2e2640;display:grid;place-items:center;font-family:"Nunito",sans-serif;font-weight:800;font-size:20px}
+.stage-h h3{font-family:var(--f-disp);color:var(--purple);font-size:20px}
+.stage-h small{color:var(--muted);font-size:13px}
+.qcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}
+.qcard.done{border-color:var(--teal);background:var(--well)}
+.qh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.qh b{color:var(--ink);font-size:15.5px}
+.qh small{font-size:12px;color:var(--muted);background:var(--mist);border-radius:999px;padding:1px 8px}
+.qcard .prompt{font-size:14px;line-height:1.8;background:var(--mist);border-radius:10px;padding:10px 12px}
+.qf{display:flex;gap:8px;flex-wrap:wrap}
+.qf [aria-pressed="true"]{border-color:var(--teal);color:var(--ink);background:rgba(54,194,180,.15)}
+@media (max-width:720px){.cr-why,.flds3{grid-template-columns:minmax(0,1fr)}.qcards{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.cr-prog .bar i{transition:none}}
+@media (max-width:440px){.nav button{padding:12px 9px 10px;font-size:14px}.nav button b{margin-right:4px}}
+@media (max-width:400px){.nav button{padding:12px 7px 10px;font-size:13.5px}.nav button b{margin-right:3px}}
 </style>
 </head>
 <body>
@@ -350,6 +389,7 @@ footer b{color:var(--purple);font-family:var(--f-disp)}
     <button role="tab" data-go="atm" aria-selected="true"><b>01</b>ATM指令</button>
     <button role="tab" data-go="image" aria-selected="false"><b>02</b>行銷製圖</button>
     <button role="tab" data-go="slides" aria-selected="false"><b>03</b>簡報輸出</button>
+    <button role="tab" data-go="career" aria-selected="false"><b>04</b>轉職準備</button>
   </div>
 </nav>
 
@@ -474,6 +514,33 @@ footer b{color:var(--purple);font-family:var(--f-disp)}
       <div class="card mist"><p class="note"><b style="color:var(--purple)">為什麼這裡沒有 A 角色？</b>Notebook 的角色就是「讀完你資料的簡報設計師」。真正的 A 是你餵進去的來源，所以指令只要講清楚 T（給誰看）和 M（長什麼樣、怎麼說服人）。</p></div>
     </aside>
   </div>
+</section>
+
+<section data-v="career" hidden>
+  <div class="vh">
+    <h2><span class="no">04</span>轉職準備</h2>
+    <p>課後自學頁。把 AI 當成你的職涯教練：先認識自己，再寫履歷、練面試、看產業、排學習計畫。先填好下面的資料，16 道指令會自動換成你的版本，照五關順序一道一道問。</p>
+  </div>
+  <div class="cr-why">
+    <div class="card mist"><span class="k">為什麼要用 AI 準備轉職？</span><p>轉職最難的不是投履歷，是說清楚「我會什麼、為什麼適合你」。AI 不會替你決定，但能用心理學、職能模型、產業分析這些框架，一步步問出你沒想過的答案。</p></div>
+    <div class="card mist"><span class="k">怎麼用這一頁</span><p>同一個主題開一個對話，從第 1 關問到第 5 關，讓 AI 記得前面的回答。每問完一題就勾「完成」，進度會留在這台裝置上。</p></div>
+  </div>
+
+  <div class="card cr-set">
+    <h3><span class="n">0</span>先填你的資料<small>會自動放進每一道指令</small></h3>
+    <div class="flds3">
+      <label>目前的產業＆職務<input id="crNow" maxlength="30" placeholder="例如：竹南餐飲業門市店長"></label>
+      <label>想轉職的產業＆職務<input id="crGoal" maxlength="30" placeholder="例如：科技半導體業的人資專員"></label>
+    </div>
+    <div class="quick" id="crQuickNow"><span>目前快選</span></div>
+    <div class="quick" id="crQuickGoal"><span>想轉快選</span></div>
+    <label class="crl">一段讓你有成就感的經歷（選填）<textarea id="crStory" maxlength="200" rows="2" placeholder="例如：去年帶 6 位新人，三個月內讓門市客訴減少一半"></textarea></label>
+    <h4 class="crh">A 角色：請 AI 扮演誰？</h4>
+    <div class="chips" id="crRole"></div>
+  </div>
+
+  <div class="cr-prog" aria-live="polite"><div class="bar"><i id="crBar"></i></div><span id="crCount"></span></div>
+  <div class="stages" id="crStages"></div>
 </section>
 
 </main>
@@ -1002,10 +1069,10 @@ $('#inds').insertAdjacentHTML('beforeend',INDS.map(i=>`<div class="indr"><h4><i>
 /* ================= 分頁 ================= */
 let cur='atm';
 function show(v,scroll){
-  if(!['atm','image','slides'].includes(v))v='atm';cur=v;
+  if(!['atm','image','slides','career'].includes(v))v='atm';cur=v;
   $$('section[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);
-  $$('.nav [data-go]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===v)));
-  $('#dock').hidden=v==='atm';
+  $$('.nav [data-go]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===v)));const sel=document.querySelector(`.nav [data-go="${v}"]`);if(sel){const w=sel.parentElement;w.scrollLeft=Math.max(0,sel.offsetLeft-(w.clientWidth-sel.offsetWidth)/2)}
+  $('#dock').hidden=!(v==='image'||v==='slides');
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
   if(scroll)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 }
@@ -1014,6 +1081,63 @@ const bk=()=>cur==='image'?'img':'nb';
 $('#dSpin').addEventListener('click',()=>{const b=bk();spin(b,spinKeys(b));toast('🎲 整組重抽！')});
 $('#dSee').addEventListener('click',()=>{$('#out-'+bk()).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 $('#dCopy').addEventListener('click',()=>copyNow(bk()));
+
+/* ================= 04 轉職準備 ================= */
+(function(){
+const ROLES=[
+  {id:'adler',name:'心理學家阿德勒',d:'個體心理學創始人，相信人能為自己的人生做選擇，擅長從經歷中找出你真正在乎的事',A:'你是心理學家阿德勒，擅長用個體心理學引導人看見自己的價值與選擇'},
+  {id:'coach',name:'資深職涯教練',d:'20 年轉職輔導經驗，熟悉台灣各產業的徵才需求與面試實務',A:'你是有 20 年經驗的資深職涯教練，熟悉台灣各產業的徵才需求與面試實務'},
+  {id:'hr',name:'科技業人資主管',d:'看過上萬份履歷，知道面試官真正在找什麼',A:'你是科技業人資主管，看過上萬份履歷，知道面試官真正想看到什麼'}
+];
+const QUICK_NOW=['竹南餐飲業門市店長','頭份美髮業設計師','苗栗傳產工廠作業員','三義觀光民宿管家','地方商家行政會計'];
+const QUICK_GOAL=['科技半導體業的人資專員','竹南園區的設備工程師','製造業的品管專員','旅遊業的行銷企劃','電商公司的社群小編'];
+const ST=[
+ {t:'能力盤點',s:'找出你已經會的事',q:[
+  {h:'回顧成就',w:'用經歷挖出能力',p:v=>({A:v.A,T:`我目前是«${v.now}»，想轉職到«${v.goal}»，請先帶我回顧過去的經歷。`,M:`請用 5 個問題一題一題問我，引導我說出一件最有成就感的事${v.story?`（我先提供一段：«${v.story}»）`:''}，每次只問一題，等我回答再問下一題。`})},
+  {h:'找出關鍵能力',w:'可帶走的能力',p:v=>({A:v.A,T:`根據我剛才的回答，幫我整理出可以帶到«${v.goal}»的關鍵能力。`,M:'列出 5 項能力，每項說明：是什麼能力、我在哪件事做到的、在新工作會怎麼用到。'})},
+  {h:'STAR 履歷摘要',w:'三點寫進履歷',p:v=>({A:v.A,T:`把我的能力寫成«${v.goal}»履歷上的三點摘要。`,M:'每點用 STAR（情境 Situation、任務 Task、行動 Action、結果 Result）寫成一句，結果盡量放數字，每點 50 字內。'})}]},
+ {t:'興趣探索',s:'確認方向對不對',q:[
+  {h:'何倫碼興趣分析',w:'Holland Code',p:v=>({A:v.A,T:`用何倫碼（Holland Code）幫我確認«${v.goal}»適不適合我。`,M:'先問我 6 個情境題（每題對應實用型、研究型、藝術型、社會型、企業型、事務型），再告訴我前三碼、適合的工作特質，以及跟目標職務的契合度與落差。'})},
+  {h:'量化履歷範例',w:'5 個寫法參考',p:v=>({A:v.A,T:`給我 5 個«${v.goal}»的履歷成就寫法範例。`,M:`參考我原本«${v.now}»的工作內容改寫，每個都要有量化成果（人數、比例、金額、時間），並標出哪個數字要換成我自己的。`})},
+  {h:'自我介紹段落',w:'把興趣說成優勢',p:v=>({A:v.A,T:`幫我寫一段從«${v.now}»轉到«${v.goal}»的自我介紹。`,M:'結合我的興趣類型和成就，說明為什麼轉職、帶來什麼，語氣真誠、不浮誇，200 字內。'})}]},
+ {t:'優勢與弱點',s:'面試最常被問的兩題',q:[
+  {h:'我的優勢',w:'約 100 字',p:v=>({A:v.A,T:`寫出我應徵«${v.goal}»的優勢說明。`,M:'挑 2 個最有說服力的優勢，各配一個具體事例，總共約 100 字，可以直接在面試時說出口。'})},
+  {h:'弱點怎麼答',w:'誠實又加分',p:v=>({A:v.A,T:`面試官問「你的缺點是什麼？」，幫我準備«${v.goal}»的回答。`,M:'給我 3 個版本，每個都包含：真實的弱點、正在做的改善行動、目前的進展；避免「我太追求完美」這類套話。'})},
+  {h:'150 字自我介紹',w:'1 分鐘口說版',p:v=>({A:v.A,T:`把前面整理的內容濃縮成 1 分鐘的口說自我介紹。`,M:'約 150 字，結構：我是誰 → 做過什麼代表作 → 為什麼想轉職 → 能為公司帶來什麼；最後幫我標出可以停頓和加強語氣的地方。'})}]},
+ {t:'職缺與面試',s:'看懂對方要什麼',q:[
+  {h:'冰山模型分析職缺',w:'Spencer & Spencer',p:v=>({A:v.A,T:`用 Spencer & Spencer 職能冰山模型，分析«${v.goal}»需要什麼能力。`,M:'我會貼上職缺說明（貼在這段指令下面）。請分成水面上（知識、技能）和水面下（自我概念、特質、動機），列出每一層需要什麼，再對照我的經歷標出「已具備／待補強」。'})},
+  {h:'競爭優勢履歷',w:'對準職缺改寫',p:v=>({A:v.A,T:`根據冰山分析，把我的履歷改寫成針對«${v.goal}»的版本。`,M:'突顯我和一般應徵者不同的 3 個競爭優勢，用條列呈現，每點有數字或例子；待補強的部分寫成「正在學習中」的積極說法。'})},
+  {h:'依公司文化出面試題',w:'10 題模擬',p:v=>({A:v.A,T:`幫我模擬«${v.goal}»的面試。`,M:'我會貼上目標公司的官網介紹或企業文化（貼在這段指令下面）。請依照它出 10 題面試官可能會問的問題，一題一題問我，我回答後給我評分（1～5 分）和改進建議。'})},
+  {h:'後設認知覆盤',w:'練完回頭看',p:v=>({A:v.A,T:'回顧我剛才的模擬面試表現。',M:'用後設認知的角度幫我覆盤：我答得好的 3 個地方、思考上的盲點、下次可以先想好的 3 個故事，最後給我一句面試前提醒自己的話。'})}]},
+ {t:'產業前景與學習',s:'規劃三年後的自己',q:[
+  {h:'三年產業展望',w:'SWOT＋PESTEL',p:v=>({A:v.A,T:`分析«${v.goal}»所在產業未來三年的發展，特別是在苗栗與竹苗地區。`,M:'先用 PESTEL（政治、經濟、社會、科技、環境、法規）看外部趨勢，再用 SWOT 分析我轉進這個產業的優勢、劣勢、機會、威脅；資料請標註年份，不確定的請提醒我查證。'})},
+  {h:'產業面試題',w:'展現你懂產業',p:v=>({A:v.A,T:`根據產業分析，準備«${v.goal}»面試時可能被問到的產業問題。`,M:'列出 5 題，例如「你怎麼看這個產業未來的變化？」，每題給我一個 3 句話的回答架構：觀察 → 影響 → 我能做什麼。'})},
+  {h:'學習計畫',w:'寫進個人陳述',p:v=>({A:v.A,T:`幫我排一份轉職到«${v.goal}»的學習計畫，也能寫進履歷的個人陳述。`,M:'分成 3 個月、6 個月、1 年三階段，每階段列出要學的技能、推薦的學習方式（線上課程、證照、實作專案）、可檢核的成果；最後寫一段 150 字的個人陳述，說明我的學習決心。'})}]}
+];
+const C=Object.assign({now:'',goal:'',story:'',role:'coach',done:{}},store.get('career',{}));C.done=C.done||{};
+const val=()=>{const r=ROLES.find(x=>x.id===C.role)||ROLES[1];return {A:r.A,now:C.now.trim()||'［目前的產業＆職務］',goal:C.goal.trim()||'［想轉職的產業＆職務］',story:C.story.trim()}};
+const total=ST.reduce((n,s)=>n+s.q.length,0);
+function txt(o){return plain(`${o.A}，\n${o.T}\n${o.M}`)}
+function render(){
+  const v=val();let n=0;
+  $('#crStages').innerHTML=ST.map((s,si)=>`<div class="stage"><div class="stage-h"><span class="sn">${si+1}</span><div><h3>${s.t}</h3><small>${s.s}</small></div></div><div class="qcards">${s.q.map((q,qi)=>{const id=si+'-'+qi,o=q.p(v),d=!!C.done[id];if(d)n++;
+    return `<div class="qcard${d?' done':''}"><div class="qh"><b>${si+1}.${qi+1} ${q.h}</b><small>${q.w}</small></div><div class="prompt"><span class="tag a">A</span>${hv(o.A)}，\n<span class="tag t">T</span>${hv(o.T)}\n<span class="tag m">M</span>${hv(o.M)}</div><div class="qf"><button class="btn primary small" data-crc="${id}">複製指令</button><button class="btn small" data-crd="${id}" aria-pressed="${d}">${d?'✓ 已完成':'完成'}</button></div></div>`}).join('')}</div></div>`).join('');
+  $('#crBar').style.width=(n/total*100)+'%';
+  $('#crCount').textContent=n===total?`全部 ${total} 道完成！你已經有履歷、自介、面試題和學習計畫了。`:`完成 ${n} / ${total} 道`;
+  $('#crRole').innerHTML=ROLES.map(r=>`<button type="button" class="chip" data-crr="${r.id}" aria-pressed="${C.role===r.id}"><span>${r.name}<small>${r.d}</small></span></button>`).join('');
+}
+function save(){store.set('career',C)}
+$('#crNow').value=C.now;$('#crGoal').value=C.goal;$('#crStory').value=C.story;
+$('#crQuickNow').insertAdjacentHTML('beforeend',QUICK_NOW.map(x=>`<button type="button" class="chip q" data-crq="now">${x}</button>`).join(''));$('#crQuickGoal').insertAdjacentHTML('beforeend',QUICK_GOAL.map(x=>`<button type="button" class="chip q" data-crq="goal">${x}</button>`).join(''));
+['now','goal','story'].forEach(k=>{const el=$('#cr'+k[0].toUpperCase()+k.slice(1));el.addEventListener('input',()=>{C[k]=el.value;save();render()})});
+document.addEventListener('click',e=>{
+  const q=e.target.closest('[data-crq]');if(q){const k=q.dataset.crq;C[k]=q.textContent;$(k==='now'?'#crNow':'#crGoal').value=C[k];save();render();return}
+  const r=e.target.closest('[data-crr]');if(r){C.role=r.dataset.crr;save();render();return}
+  const c=e.target.closest('[data-crc]');if(c){const [si,qi]=c.dataset.crc.split('-').map(Number);copyText(txt(ST[si].q[qi].p(val())),'已複製，貼到 ChatGPT 或 Gemini');return}
+  const d=e.target.closest('[data-crd]');if(d){const id=d.dataset.crd;C.done[id]=!C.done[id];save();render();return}
+});
+render();
+})();
 
 renderBuilder('img');renderBuilder('nb');renderPresets();renderImg();renderNb();
 show(location.hash.slice(1)||'atm');
